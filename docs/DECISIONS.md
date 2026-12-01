@@ -31,13 +31,37 @@ Add new entries at the bottom. One entry per decision.
 - Figma reference: none
 - Applies to main repo: yes, if `forza` uses `adapter-static` with a prerendered landing page. The host must serve `200.html` for unknown paths.
 
+### Routes map to Figma frames: one route per screen frame
+
+- Date: 2026-12-01
+- Question: 1
+- Decision: Each `<Section>-<Page>` screen frame gets its own route. The section becomes a URL segment when it groups related pages (`primary-market`, `secondary-market`, `account`, `documents`). It's dropped when it's only a nav bucket (`More`) or repeats the page name (`Portfolio-Portfolio` → `/investor/portfolio`). Tab lists drawn inside one frame (Cap Table views, Distributions, the categories on each Documents page) are tabs inside that route, not routes. `Overlay-*` frames aren't routes. Full list in `docs/SCREENS.md`.
+- Why: Figma draws every sidebar or rail destination as its own frame, and in-page tabs as tab lists inside one frame, so the frame boundary already says where a route boundary is. Whether tab state goes in the URL is question 10.
+- Figma reference: all frames on pages `0:1` and `2:2`
+- Applies to main repo: yes, the route list in `docs/SCREENS.md`
+
+### Inventory uses the first club section; the others are branding variants
+
+- Date: 2026-12-01
+- Question: new (related to 17)
+- Decision: Each Figma page has three club sections with the same frames. The inventory lists the first section's node IDs only. No route or component varies per club.
+- Why: the sections differ only in club name and branding, which come from the stub tenant (AGENTS.md rule 8).
+- Figma reference: sections `99:2`, `99:3`, `99:3598` (Investor) and `99:7193`, `99:7194`, `99:11469` (Issuer)
+- Applies to main repo: no
+
 ---
 
 ## Open questions (need a design answer)
 
-| #   | Question                                                                                                                                                       | Figma frame                                   | Asked      | Answer |
-| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ---------- | ------ |
-| 1   | Figma has no Public page. Where will the landing, login and legal page designs come from, and when? Until then the prototype builds them as bare placeholders. | none (no Public page in `GEC-Frontend-Final`) | 2026-11-30 |        |
+| #   | Question                                                                                                                                                                                                                                                                                                                                              | Figma frame                                           | Asked      | Answer |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ---------- | ------ |
+| 1   | Figma has no Public page. Where will the landing, login and legal page designs come from, and when? Until then the prototype builds them as bare placeholders.                                                                                                                                                                                        | none (no Public page in `GEC-Frontend-Final`)         | 2026-11-30 |        |
+| 2   | The issuer rail shows only Dashboard, Cap Table, Securities, Investors, Distributions and More (Advisory, Help & Support, Resources). How does an issuer reach Settings, the seven Documents pages and Raise Funds? There's no issuer Profile menu frame. The plan mentions a Documents rail group (question 8), but no frame draws one.              | `Settings`, `Documents-*`, `Raise Funds`              | 2026-12-01 |        |
+| 3   | `Financial reporting (off-rail)` is marked off-rail. Which screen links to it?                                                                                                                                                                                                                                                                        | `Financial reporting (off-rail)`                      | 2026-12-01 |        |
+| 4   | `Securities-Detail` has a sub-nav (Summary, Holders, Capitalization, Distributions, Modeling, Raises, Financials, Notes, Settings, More). Only Summary is drawn. Are the others sub-routes of `/issuer/securities/[id]` or tabs, and will they be designed? Is the detail a full page or a panel? (The frame is 943 px tall like the overlay frames.) | `Securities-Detail`                                   | 2026-12-01 |        |
+| 5   | There's no issuer Profile menu frame. Does the issuer get the same menu as the investor (Profile, Settings, Documents, Shortcuts, Appearance, Language, Log out)?                                                                                                                                                                                     | none (investor version is `Overlay-Profile menu`)     | 2026-12-01 |        |
+| 6   | The file has no `Shell/*` components (no components or instances at all). Is there a separate library file with them, or should the shell come from the layers drawn in each frame (`Header`, `Footer - Footer`, `Navigation - *`)?                                                                                                                   | all frames                                            | 2026-12-01 |        |
+| 7   | Where do Deposit and Sign & Invest open from? Deposit is drawn over Portfolio and Sign & Invest over My Investments, but the frames don't show which button opens them.                                                                                                                                                                               | `Overlay-Deposit`, `Overlay-Investment Sign & Invest` | 2026-12-01 |        |
 
 ---
 
@@ -55,7 +79,7 @@ Screens that show data the current backend may not return. The backend is frozen
 
 From `docs/prototype_plan.md` section 7. Tick each one when it has a decision entry or an open question.
 
-- [ ] 1. Routes ↔ Figma frames (route per frame or tabs)
+- [x] 1. Routes ↔ Figma frames (route per frame or tabs)
 - [ ] 2. Public, app and role shell layout nesting
 - [ ] 3. One app layout or one layout group per role
 - [ ] 4. Shell component split

@@ -4,41 +4,85 @@ One row per Figma frame. Build the list from Figma with the Figma MCP (file `mZU
 
 **Status:** `todo` · `in progress` · `placed` · `skipped` (give the reason in Notes)
 
+**Club sections.** Each Figma page has three sections, one per club, with the same frames in the same order. They differ only in branding (see plan question 17). Node IDs below come from the **first** section on each page (Investor `99:2`, Issuer `99:7193`). The other sections are Investor `99:3`, `99:3598` and Issuer `99:7194`, `99:11469`.
+
+**Route rule** (see "Routes map to Figma frames" in `docs/DECISIONS.md`): one route per screen frame, tab lists inside a frame are tabs in that route, and `Overlay-*` frames aren't routes.
+
 ## Investor Portal (Figma page `0:1`)
 
-| Figma frame | Node ID | Route | Status | Notes |
-| ----------- | ------- | ----- | ------ | ----- |
-|             |         |       | todo   |       |
+| Figma frame                         | Node ID | Route                                         | Status | Notes                                         |
+| ----------------------------------- | ------- | --------------------------------------------- | ------ | --------------------------------------------- |
+| `Portfolio-Portfolio`               | `40:2`  | `/investor/portfolio`                         | todo   | Section and page share a name: one segment    |
+| `Primary Market-My Investments`     | `42:2`  | `/investor/primary-market/my-investments`     | todo   |                                               |
+| `Primary Market-Invest`             | `44:2`  | `/investor/primary-market/invest`             | todo   | Opens the Invest offering dropdown overlay    |
+| `Secondary Market-My Positions`     | `46:2`  | `/investor/secondary-market/my-positions`     | todo   |                                               |
+| `Secondary Market-Order History`    | `48:2`  | `/investor/secondary-market/order-history`    | todo   | Paging and filters in the URL                 |
+| `Secondary Market-Transfer History` | `50:2`  | `/investor/secondary-market/transfer-history` | todo   | Paging and filters in the URL                 |
+| `More-History`                      | `52:2`  | `/investor/history`                           | todo   | "More" is a sidebar group, not a URL segment  |
+| `More-Move`                         | `55:2`  | `/investor/move`                              | todo   |                                               |
+| `More-Help & Support`               | `57:2`  | `/investor/help`                              | todo   |                                               |
+| `Account-Account`                   | `59:2`  | `/investor/account`                           | todo   | Not in the sidebar. Reached from Profile menu |
+| `Account-Settings`                  | `61:2`  | `/investor/account/settings`                  | todo   | Not in the sidebar. Reached from Profile menu |
+| `Account-Documents`                 | `63:2`  | `/investor/account/documents`                 | todo   | Not in the sidebar. Reached from Profile menu |
 
 ## Issuer Portal (Figma page `2:2`)
 
-| Figma frame | Node ID | Route | Status | Notes |
-| ----------- | ------- | ----- | ------ | ----- |
-|             |         |       | todo   |       |
+| Figma frame                      | Node ID  | Route                               | Status | Notes                                                                                                      |
+| -------------------------------- | -------- | ----------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------- |
+| `Dashboard`                      | `65:2`   | `/issuer/dashboard`                 | todo   |                                                                                                            |
+| `Cap Table`                      | `67:2`   | `/issuer/cap-table`                 | todo   | Tabs: By share class, By stakeholder, By issuance, Access. Paging and filters in the URL                   |
+| `Securities`                     | `69:2`   | `/issuer/securities`                | todo   |                                                                                                            |
+| `Securities-Detail`              | `172:4`  | `/issuer/securities/[id]`           | todo   | Has its own sub-nav (Summary, Holders, Capitalization, …). Only Summary is drawn. Open question 4          |
+| `Investors`                      | `93:427` | `/issuer/investors`                 | todo   | Paging and filters in the URL                                                                              |
+| `Distributions`                  | `71:2`   | `/issuer/distributions`             | todo   | One frame, two tab lists: Offering (All, Jersey, Sponsorship, Ticket) × Capital activity (History, Active) |
+| `More-Advisory`                  | `82:2`   | `/issuer/advisory`                  | todo   | "More" is a rail group, not a URL segment                                                                  |
+| `More-Help & Support`            | `83:2`   | `/issuer/help`                      | todo   |                                                                                                            |
+| `More-Resources`                 | `84:2`   | `/issuer/resources`                 | todo   |                                                                                                            |
+| `Settings`                       | `85:2`   | `/issuer/settings`                  | todo   | Not in the rail. Open question 2                                                                           |
+| `Documents-Statements`           | `73:2`   | `/issuer/documents/statements`      | todo   | Tabs: statement categories. Not in the rail. Open question 2                                               |
+| `Documents-Agreements`           | `75:2`   | `/issuer/documents/agreements`      | todo   | Tabs: agreement status                                                                                     |
+| `Documents-Financials`           | `76:2`   | `/issuer/documents/financials`      | todo   | Tabs: financial document types                                                                             |
+| `Documents-Notices`              | `77:2`   | `/issuer/documents/notices`         | todo   | Tabs: notice types                                                                                         |
+| `Documents-Reports & Letters`    | `78:2`   | `/issuer/documents/reports-letters` | todo   | Tabs: report categories                                                                                    |
+| `Documents-Fact sheets`          | `79:2`   | `/issuer/documents/fact-sheets`     | todo   | Tabs: fact sheet categories                                                                                |
+| `Documents-Tax documents`        | `80:2`   | `/issuer/documents/tax-documents`   | todo   | Tabs: tax years                                                                                            |
+| `Raise Funds`                    | `81:2`   | `/issuer/raise-funds`               | todo   | Not in the rail. Open question 2                                                                           |
+| `Financial reporting (off-rail)` | `72:2`   | `/issuer/financial-reporting`       | todo   | Off-rail by design. Tabs: report lists. Entry point unknown, open question 3                               |
 
 ## Public (no Figma page yet)
 
-| Figma frame | Node ID | Route | Status | Notes |
-| ----------- | ------- | ----- | ------ | ----- |
-|             |         |       | todo   |       |
+No designs (open question 1). Bare placeholders only.
+
+| Figma frame | Node ID | Route      | Status | Notes                             |
+| ----------- | ------- | ---------- | ------ | --------------------------------- |
+| none        | none    | `/`        | todo   | Landing. Prerendered              |
+| none        | none    | `/login`   | todo   | One "Continue" link to the portal |
+| none        | none    | `/terms`   | todo   |                                   |
+| none        | none    | `/privacy` | todo   |                                   |
+| none        | none    | `/risk`    | todo   |                                   |
 
 ## Overlays
 
-| Figma frame             | Node ID     | Opened from                     | URL state | Status | Notes |
-| ----------------------- | ----------- | ------------------------------- | --------- | ------ | ----- |
-| Profile menu (investor) | `2369:8123` | Investor sidebar account button |           | todo   |       |
-| Profile menu (issuer)   | `2276:7913` | Issuer rail account button      |           | todo   |       |
-| Deposit                 |             |                                 |           | todo   |       |
-| Sign & Invest           |             |                                 |           | todo   |       |
+Overlay frames sit on the Investor page only. The issuer has no overlay frames.
+
+| Figma frame                        | Node ID | Opened from                                          | URL state | Status | Notes                                                                                   |
+| ---------------------------------- | ------- | ---------------------------------------------------- | --------- | ------ | --------------------------------------------------------------------------------------- |
+| `Overlay-Profile menu` (investor)  | `170:4` | Investor sidebar account button                      |           | todo   | Items: Profile, Settings, Documents, Shortcuts, Appearance, Language, Log out           |
+| Profile menu (issuer)              | none    | Issuer rail account button                           |           | todo   | No Figma frame. Open question 5                                                         |
+| `Overlay-Deposit`                  | `167:2` | Not clear from the frame (drawn over Portfolio)      |           | todo   |                                                                                         |
+| `Overlay-Investment Sign & Invest` | `164:2` | Not clear from the frame (drawn over My Investments) |           | todo   |                                                                                         |
+| `Overlay-Invest offering dropdown` | `174:4` | `Primary Market-Invest`                              |           | todo   | Not in the plan's overlay list. May be a dropdown, not a URL overlay (plan question 15) |
 
 ## Shell components
 
-| Figma component          | Code component | Status | Notes |
-| ------------------------ | -------------- | ------ | ----- |
-| `Shell/Screen`           |                | todo   |       |
-| `Shell/Topbar`           |                | todo   |       |
-| `Shell/Footer`           |                | todo   |       |
-| `Shell/Issuer rail`      |                | todo   |       |
-| `Shell/Investor sidebar` |                | todo   |       |
+The Figma file has no `Shell/*` components (no components or instances at all). Every frame draws the shell as plain layers. The code components are taken from these layer names.
 
-Node IDs come from `docs/figma-design-file.md` in the main repo. If an ID fails, look the node up by name.
+| Figma layer (in every frame)       | Code component | Status | Notes                                          |
+| ---------------------------------- | -------------- | ------ | ---------------------------------------------- |
+| `Body` (whole frame)               |                | todo   | Stands in for `Shell/Screen`                   |
+| `Header`                           |                | todo   | Stands in for `Shell/Topbar`. Tasks, Downloads |
+| `Footer - Footer`                  |                | todo   | Stands in for `Shell/Footer`                   |
+| `Navigation - Issuer navigation`   |                | todo   | Stands in for `Shell/Issuer rail`              |
+| `Navigation - Investor navigation` |                | todo   | Stands in for `Shell/Investor sidebar`         |
+
+The node IDs this file used to list (`2369:8123`, `2276:7913`, from `docs/figma-design-file.md` in the main repo) don't exist in `GEC-Frontend-Final`.
