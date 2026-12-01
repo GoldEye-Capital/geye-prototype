@@ -58,6 +58,33 @@ Add new entries at the bottom. One entry per decision.
 - Figma reference: none (the Public page doesn't exist yet)
 - Applies to main repo: yes
 
+### One layout per role, picked by URL
+
+- Date: 2026-12-01
+- Question: 3
+- Decision: `(app)/investor/+layout.svelte` and `(app)/issuer/+layout.svelte` each render their own shell. There's no `(app)/+layout.svelte` that picks a shell by role. The URL decides which shell shows. `session.role` (in `src/lib/session.svelte.ts`) only decides where login's "Continue" goes. The prototype has no guard that checks the URL's role against the session's.
+- Why: the URLs already split `/investor` from `/issuer`, so a role check in a shared layout would repeat what the folder structure says. Each shell can also differ (sidebar vs rail) without branching.
+- Figma reference: `Navigation - Investor navigation`, `Navigation - Issuer navigation`
+- Applies to main repo: yes. The main repo still needs a guard (in `+layout.ts`) that redirects a user whose role doesn't match the URL.
+
+### Prototype-only tools live in `lib/components/dev`
+
+- Date: 2026-12-01
+- Question: new (related to 9)
+- Decision: The role switcher sits in `src/lib/components/dev/RoleSwitcher.svelte`, apart from `shell` and `ui`.
+- Why: it isn't a Figma component, so keeping it out of `shell` and `ui` stops reviewers looking for it in Figma.
+- Figma reference: none
+- Applies to main repo: no
+
+### SvelteKit 3: `resolve()` and `#lib` import rules
+
+- Date: 2026-12-01
+- Question: new
+- Decision: Links use `resolve('investor/portfolio')` (a pathname, no leading slash) for static routes. A leading slash means a route ID, which includes the group: `resolve('/(app)/issuer/securities/[id]', { id })`. Imports of `.ts` files through `#lib` keep the extension: `#lib/session.svelte.ts`.
+- Why: SvelteKit 3 types `resolve()` against both forms and rejects `'/investor/portfolio'`. The `#lib/*` alias is a plain package `imports` map, so it doesn't add extensions.
+- Figma reference: none
+- Applies to main repo: yes, if `forza` is on SvelteKit 3
+
 ---
 
 ## Open questions (need a design answer)
@@ -90,7 +117,7 @@ From `docs/prototype_plan.md` section 7. Tick each one when it has a decision en
 
 - [x] 1. Routes ↔ Figma frames (route per frame or tabs)
 - [x] 2. Public, app and role shell layout nesting
-- [ ] 3. One app layout or one layout group per role
+- [x] 3. One app layout or one layout group per role
 - [ ] 4. Shell component split
 - [ ] 5. Where nav config lives
 - [ ] 6. Rail collapse state
