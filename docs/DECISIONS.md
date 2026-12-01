@@ -22,6 +22,14 @@ Add new entries at the bottom. One entry per decision.
 
 <!-- entries go here -->
 
+### SPA fallback page is `200.html`, not `index.html`
+- Date: 2026-12-01
+- Question: new (plan section 4, adapter setup)
+- Decision: `adapter-static` with `fallback: '200.html'`.
+- Why: the landing page at `/` is prerendered to `index.html`. The adapter docs say not to use `index.html` as the fallback when the homepage is prerendered, because the two clash.
+- Figma reference: none
+- Applies to main repo: yes, if `forza` uses `adapter-static` with a prerendered landing page. The host must serve `200.html` for unknown paths.
+
 ---
 
 ## Open questions (need a design answer)
