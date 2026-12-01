@@ -1,56 +1,27 @@
-# sv
+# Forza frontend prototype
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+> **Throwaway. Do not port this code.** Nothing here gets copied into `forza`. Approved structure is rebuilt there in small PRs.
 
-## Creating a project
+An architecture prototype of the Forza frontend. It checks routes, layouts, the shell, how Figma pages break into components, and where buttons and components sit. No styling, no real APIs, no auth, no backend, no tests.
 
-If you're seeing this, you've probably already done this step. Congrats!
+The real output is the decisions log, not the code.
 
-```sh
-# create a new project
-npx sv create my-app
-```
+## Docs
 
-To recreate this project with the same configuration:
+- [`docs/prototype_plan.md`](docs/prototype_plan.md): goal, rules, schedule and review plan
+- [`docs/DECISIONS.md`](docs/DECISIONS.md): decisions, open Figma questions and Figma–API gaps
+- [`docs/SCREENS.md`](docs/SCREENS.md): every Figma frame and its route and status
+- [`AGENTS.md`](AGENTS.md): rules for coding agents working in this repo
 
-```sh
-# recreate this project
-bun x sv@1.7.1 create --template minimal --types ts --add ai-tools="ide:claude-code+delivery:plugin+optInSkills:none" --install bun .
-```
+Figma file: `mZUjPW1Wf8yVh8LECFAk6E` ("GEC-Frontend-Final").
 
-## Adding features
-
-Add features to your project with `sv add`:
+## Commands
 
 ```sh
-npx sv add
+bun install       # install dependencies
+bun run dev       # start the dev server
+bun run check     # type check (run before every commit)
+bun run format    # format with Prettier
+bun run lint      # Prettier check + ESLint (optional)
+bun run build     # static build to build/ (SPA fallback: 200.html)
 ```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
