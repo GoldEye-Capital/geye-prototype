@@ -23,6 +23,7 @@ Add new entries at the bottom. One entry per decision.
 <!-- entries go here -->
 
 ### SPA fallback page is `200.html`, not `index.html`
+
 - Date: 2026-12-01
 - Question: new (plan section 4, adapter setup)
 - Decision: `adapter-static` with `fallback: '200.html'`.
@@ -34,9 +35,9 @@ Add new entries at the bottom. One entry per decision.
 
 ## Open questions (need a design answer)
 
-| # | Question | Figma frame | Asked | Answer |
-| --- | --- | --- | --- | --- |
-| 1 | Figma has no Public page. Where will the landing, login and legal page designs come from, and when? Until then the prototype builds them as bare placeholders. | none (no Public page in `GEC-Frontend-Final`) | 2026-11-30 | |
+| #   | Question                                                                                                                                                       | Figma frame                                   | Asked      | Answer |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ---------- | ------ |
+| 1   | Figma has no Public page. Where will the landing, login and legal page designs come from, and when? Until then the prototype builds them as bare placeholders. | none (no Public page in `GEC-Frontend-Final`) | 2026-11-30 |        |
 
 ---
 
@@ -45,8 +46,8 @@ Add new entries at the bottom. One entry per decision.
 Screens that show data the current backend may not return. The backend is frozen during this work, so each gap becomes an issue in the main repo.
 
 | Screen | Data needed | Notes | Issue |
-| --- | --- | --- | --- |
-| | | | |
+| ------ | ----------- | ----- | ----- |
+|        |             |       |       |
 
 ---
 

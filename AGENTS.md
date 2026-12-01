@@ -36,14 +36,14 @@ A **throwaway architecture prototype** of the Forza frontend. It checks routes, 
 - **Figma is the source of truth** for page structure and where pages live. Use the Figma MCP to read frames. Load the `figma-design-to-code` skill before `get_design_context`.
 - **Use Figma output as a structure reference only.** Drop all styling from it.
 
-| Figma | Code |
-| --- | --- |
-| Page (Investor Portal, Issuer Portal; Public once it exists) | Route group or top-level route folder |
-| Screen frame `<Section>-<Page>` | A route, or a tab inside a route |
-| `Shell/Screen`, `Shell/Topbar`, `Shell/Footer`, `Shell/Issuer rail`, `Shell/Investor sidebar` | Components in `src/lib/components/shell` |
-| Sidebar and rail items | `src/lib/nav.ts` and routes |
-| Overlay frames (Profile menu, Deposit, Sign & Invest) | Overlay components opened with shallow routing |
-| Component names | Component file names (PascalCase) |
+| Figma                                                                                         | Code                                           |
+| --------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| Page (Investor Portal, Issuer Portal; Public once it exists)                                  | Route group or top-level route folder          |
+| Screen frame `<Section>-<Page>`                                                               | A route, or a tab inside a route               |
+| `Shell/Screen`, `Shell/Topbar`, `Shell/Footer`, `Shell/Issuer rail`, `Shell/Investor sidebar` | Components in `src/lib/components/shell`       |
+| Sidebar and rail items                                                                        | `src/lib/nav.ts` and routes                    |
+| Overlay frames (Profile menu, Deposit, Sign & Invest)                                         | Overlay components opened with shallow routing |
+| Component names                                                                               | Component file names (PascalCase)              |
 
 ## Folder structure
 

@@ -7,38 +7,38 @@ One row per Figma frame. Build the list from Figma with the Figma MCP (file `mZU
 ## Investor Portal (Figma page `0:1`)
 
 | Figma frame | Node ID | Route | Status | Notes |
-| --- | --- | --- | --- | --- |
-| | | | todo | |
+| ----------- | ------- | ----- | ------ | ----- |
+|             |         |       | todo   |       |
 
 ## Issuer Portal (Figma page `2:2`)
 
 | Figma frame | Node ID | Route | Status | Notes |
-| --- | --- | --- | --- | --- |
-| | | | todo | |
+| ----------- | ------- | ----- | ------ | ----- |
+|             |         |       | todo   |       |
 
 ## Public (no Figma page yet)
 
 | Figma frame | Node ID | Route | Status | Notes |
-| --- | --- | --- | --- | --- |
-| | | | todo | |
+| ----------- | ------- | ----- | ------ | ----- |
+|             |         |       | todo   |       |
 
 ## Overlays
 
-| Figma frame | Node ID | Opened from | URL state | Status | Notes |
-| --- | --- | --- | --- | --- | --- |
-| Profile menu (investor) | `2369:8123` | Investor sidebar account button | | todo | |
-| Profile menu (issuer) | `2276:7913` | Issuer rail account button | | todo | |
-| Deposit | | | | todo | |
-| Sign & Invest | | | | todo | |
+| Figma frame             | Node ID     | Opened from                     | URL state | Status | Notes |
+| ----------------------- | ----------- | ------------------------------- | --------- | ------ | ----- |
+| Profile menu (investor) | `2369:8123` | Investor sidebar account button |           | todo   |       |
+| Profile menu (issuer)   | `2276:7913` | Issuer rail account button      |           | todo   |       |
+| Deposit                 |             |                                 |           | todo   |       |
+| Sign & Invest           |             |                                 |           | todo   |       |
 
 ## Shell components
 
-| Figma component | Code component | Status | Notes |
-| --- | --- | --- | --- |
-| `Shell/Screen` | | todo | |
-| `Shell/Topbar` | | todo | |
-| `Shell/Footer` | | todo | |
-| `Shell/Issuer rail` | | todo | |
-| `Shell/Investor sidebar` | | todo | |
+| Figma component          | Code component | Status | Notes |
+| ------------------------ | -------------- | ------ | ----- |
+| `Shell/Screen`           |                | todo   |       |
+| `Shell/Topbar`           |                | todo   |       |
+| `Shell/Footer`           |                | todo   |       |
+| `Shell/Issuer rail`      |                | todo   |       |
+| `Shell/Investor sidebar` |                | todo   |       |
 
 Node IDs come from `docs/figma-design-file.md` in the main repo. If an ID fails, look the node up by name.
