@@ -49,6 +49,15 @@ Add new entries at the bottom. One entry per decision.
 - Figma reference: sections `99:2`, `99:3`, `99:3598` (Investor) and `99:7193`, `99:7194`, `99:11469` (Issuer)
 - Applies to main repo: no
 
+### Layout nesting: root, then public or app, then role
+
+- Date: 2026-12-01
+- Question: 2
+- Decision: Three levels. The root `+layout.svelte` holds only `<svelte:head>` items. `(public)` has a `+layout.ts` with `prerender = true` and no `+layout.svelte`, so public pages have no shell. `(app)` has a `+layout.ts` with `ssr = false`. The role shells sit one level below `(app)`, in `investor/` and `issuer/` (see question 3). One `+error.svelte` at the root for now.
+- Why: route groups split render mode (prerendered vs client-rendered) without changing URLs, and render mode is the only thing public and app pages share at the group level.
+- Figma reference: none (the Public page doesn't exist yet)
+- Applies to main repo: yes
+
 ---
 
 ## Open questions (need a design answer)
@@ -80,7 +89,7 @@ Screens that show data the current backend may not return. The backend is frozen
 From `docs/prototype_plan.md` section 7. Tick each one when it has a decision entry or an open question.
 
 - [x] 1. Routes ↔ Figma frames (route per frame or tabs)
-- [ ] 2. Public, app and role shell layout nesting
+- [x] 2. Public, app and role shell layout nesting
 - [ ] 3. One app layout or one layout group per role
 - [ ] 4. Shell component split
 - [ ] 5. Where nav config lives
