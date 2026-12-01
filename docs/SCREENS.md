@@ -55,11 +55,11 @@ No designs (open question 1). Bare placeholders only.
 
 | Figma frame | Node ID | Route      | Status | Notes                             |
 | ----------- | ------- | ---------- | ------ | --------------------------------- |
-| none        | none    | `/`        | todo   | Landing. Prerendered              |
-| none        | none    | `/login`   | todo   | One "Continue" link to the portal |
-| none        | none    | `/terms`   | todo   |                                   |
-| none        | none    | `/privacy` | todo   |                                   |
-| none        | none    | `/risk`    | todo   |                                   |
+| none        | none    | `/`        | placed | Landing. Prerendered              |
+| none        | none    | `/login`   | placed | One "Continue" link to the portal |
+| none        | none    | `/terms`   | placed |                                   |
+| none        | none    | `/privacy` | placed |                                   |
+| none        | none    | `/risk`    | placed |                                   |
 
 ## Overlays
 
