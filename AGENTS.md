@@ -17,6 +17,11 @@ A **throwaway architecture prototype** of the Forza frontend. It checks routes, 
 - `bun run format`: format with Prettier
 - `bun run lint`: ESLint. Optional; don't spend time fixing warnings.
 
+## Git
+
+- Commit and push straight to `main`. No feature branches, no PRs.
+- Keep commits small. Run `bun run check` before each one.
+
 ## Rules
 
 1. **No styling.** No colors, fonts, shadows, borders, transitions or polish.
