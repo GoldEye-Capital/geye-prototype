@@ -130,6 +130,15 @@ Add new entries at the bottom. One entry per decision.
 - Figma reference: `Button - Hide Primary Market` (40:57), `Button - Hide Secondary Market` (40:81)
 - Applies to main repo: yes for open/closed. Pinning waits for a design.
 
+### Stub pattern: one async function per future API call, with a stub mode
+
+- Date: 2026-12-01
+- Question: new (plan section 6)
+- Decision: `src/lib/stubs/` has one file per feature area (`portfolio.ts` first). Each exported function stands for one future API call and returns a Promise. Types sit in the same file, shaped like the Figma frame. Every stub resolves through `delay()` (one object) or `delayList()` (rows), which wait 400 ms. A prototype-only stub mode in `stubs/mode.svelte.ts` switches all stubs to `slow` (3 s), `empty` (no rows) or `error` (rejects), so reviewers can see the loading, empty and error states. Money is `{ amount, currency }` in major units.
+- Why: swapping in the real API later touches only these files. The stub mode shows every state without code changes.
+- Figma reference: none
+- Applies to main repo: yes for one function per call and types next to them. The stub mode stays in the prototype.
+
 ---
 
 ## Open questions (need a design answer)
