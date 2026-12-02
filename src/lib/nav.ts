@@ -116,3 +116,14 @@ function issuerNav(): Portal {
 		]
 	};
 }
+
+/**
+ * aria-current for a nav link, read from the URL.
+ * 'page' on an exact match. 'true' when the URL is below the link,
+ * for example Securities while on /issuer/securities/[id].
+ */
+export function currentState(href: string, pathname: string): 'page' | 'true' | undefined {
+	if (pathname === href) return 'page';
+	if (pathname.startsWith(href + '/')) return 'true';
+	return undefined;
+}

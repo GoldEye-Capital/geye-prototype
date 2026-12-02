@@ -94,6 +94,24 @@ Add new entries at the bottom. One entry per decision.
 - Figma reference: `Navigation - Investor navigation` (40:10), `Navigation - Issuer navigation` (65:10)
 - Applies to main repo: yes
 
+### Shell split: Screen, Topbar, Footer and one Sidebar
+
+- Date: 2026-12-01
+- Question: 4
+- Decision: Four components in `src/lib/components/shell`. `Screen` is the page grid and owns `<main>`. It takes `sidebar`, `topbar` and `footer` snippets plus the page as `children`. `Topbar` and `Footer` are shared by both portals. One `Sidebar` renders either portal from `navFor(role)`. There's no separate `InvestorSidebar` or `IssuerRail`. Each role layout is a short file that fills `Screen`'s snippets.
+- Why: the two Figma sidebars are built from the same parts: club logo and name, collapse button, sections, links, groups and an account button at the bottom. Only their items differ, and those live in `nav.ts`. Two components would copy the same markup.
+- Figma reference: `Body`, `Header`, `Footer - Footer`, `Navigation - Investor navigation`, `Navigation - Issuer navigation`
+- Applies to main repo: yes. If the two sidebars drift apart in later designs, split `Sidebar` then.
+
+### Selected nav item comes from the URL
+
+- Date: 2026-12-01
+- Question: 7
+- Decision: `currentState(href, pathname)` in `nav.ts` sets `aria-current="page"` when the URL matches a link exactly, and `aria-current="true"` when the URL is below it (Securities while on `/issuer/securities/[id]`). `Sidebar` reads `page.url.pathname` from `$app/state`. Nothing is stored.
+- Why: the URL is already the source of truth, so the highlight can't fall out of sync after Back, a reload or a deep link.
+- Figma reference: the highlighted Portfolio and Dashboard links in `Navigation - *`
+- Applies to main repo: yes
+
 ---
 
 ## Open questions (need a design answer)
@@ -108,6 +126,8 @@ Add new entries at the bottom. One entry per decision.
 | 6   | The file has no `Shell/*` components (no components or instances at all). Is there a separate library file with them, or should the shell come from the layers drawn in each frame (`Header`, `Footer - Footer`, `Navigation - *`)?                                                                                                                   | all frames                                            | 2026-12-01 |        |
 | 7   | Where do Deposit and Sign & Invest open from? Deposit is drawn over Portfolio and Sign & Invest over My Investments, but the frames don't show which button opens them.                                                                                                                                                                               | `Overlay-Deposit`, `Overlay-Investment Sign & Invest` | 2026-12-01 |        |
 | 8   | The issuer Dashboard nav link shows a count badge ("19"). What does it count, and does any other nav link get one?                                                                                                                                                                                                                                    | `Navigation - Issuer navigation`                      | 2026-12-01 |        |
+| 9   | The investor sidebar draws Primary Market and Secondary Market as links as well as collapsible groups, but there are no pages for them. Should the label link somewhere (for example the first page in the group), or only open and close the group? The prototype renders it as plain text.                                                          | `Navigation - Investor navigation` (40:49, 40:72)     | 2026-12-01 |        |
+| 10  | In most issuer frames the More group (Advisory, Help & Support, Resources) sits below the account button and its labels are cut off. In `Securities-Detail` it sits above the account button. Which is right? The prototype follows `Securities-Detail`.                                                                                              | `Navigation - Issuer navigation` (65:10 vs 172:4)     | 2026-12-01 |        |
 
 ---
 
@@ -128,10 +148,10 @@ From `docs/prototype_plan.md` section 7. Tick each one when it has a decision en
 - [x] 1. Routes ↔ Figma frames (route per frame or tabs)
 - [x] 2. Public, app and role shell layout nesting
 - [x] 3. One app layout or one layout group per role
-- [ ] 4. Shell component split
+- [x] 4. Shell component split
 - [x] 5. Where nav config lives
 - [ ] 6. Rail collapse state
-- [ ] 7. Selected nav item
+- [x] 7. Selected nav item
 - [ ] 8. Pinned and open groups
 - [ ] 9. Shared vs route-local components
 - [ ] 10. Tabs (URL or component state)
