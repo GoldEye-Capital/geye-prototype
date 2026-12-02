@@ -77,12 +77,12 @@ Overlay frames sit on the Investor page only. The issuer has no overlay frames.
 
 The Figma file has no `Shell/*` components (no components or instances at all). Every frame draws the shell as plain layers. The code components are taken from these layer names.
 
-| Figma layer (in every frame)       | Code component | Status | Notes                                          |
-| ---------------------------------- | -------------- | ------ | ---------------------------------------------- |
-| `Body` (whole frame)               |                | todo   | Stands in for `Shell/Screen`                   |
-| `Header`                           |                | todo   | Stands in for `Shell/Topbar`. Tasks, Downloads |
-| `Footer - Footer`                  |                | todo   | Stands in for `Shell/Footer`                   |
-| `Navigation - Issuer navigation`   |                | todo   | Stands in for `Shell/Issuer rail`              |
-| `Navigation - Investor navigation` |                | todo   | Stands in for `Shell/Investor sidebar`         |
+| Figma layer (in every frame)       | Code component        | Status | Notes                                                                                                                       |
+| ---------------------------------- | --------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `Body` (whole frame)               | `shell/Screen.svelte` | placed | Stands in for `Shell/Screen`. Grid with `sidebar`, `topbar`, `footer` snippets and the content as `children`. Owns `<main>` |
+| `Header`                           | `shell/Topbar.svelte` | placed | Stands in for `Shell/Topbar`. Search, Tasks, Downloads, Notifications. Same in both portals. Tasks dropdown has no frame    |
+| `Footer - Footer`                  | `shell/Footer.svelte` | placed | Stands in for `Shell/Footer`. Platform credit and links to Terms, Privacy, Risk Disclosures. Same in both portals           |
+| `Navigation - Issuer navigation`   |                       | todo   | Stands in for `Shell/Issuer rail`                                                                                           |
+| `Navigation - Investor navigation` |                       | todo   | Stands in for `Shell/Investor sidebar`                                                                                      |
 
 The node IDs this file used to list (`2369:8123`, `2276:7913`, from `docs/figma-design-file.md` in the main repo) don't exist in `GEC-Frontend-Final`.
