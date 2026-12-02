@@ -6,7 +6,7 @@
 	// error, then reloads the page data so reviewers can see each state.
 	function change(event: Event & { currentTarget: HTMLSelectElement }) {
 		stubSettings.mode = event.currentTarget.value as StubMode;
-		invalidateAll();
+		void invalidateAll();
 	}
 </script>
 

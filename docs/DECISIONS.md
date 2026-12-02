@@ -167,6 +167,33 @@ Add new entries at the bottom. One entry per decision.
 - Applies to main repo: yes
 - Finding for the midpoint review: changing `?range=` reruns the whole Portfolio `load`, so every section shows its skeleton again, not only the chart. Fix options: move the chart to its own data source, or keep the old values while the new ones load.
 
+### Tabs are a search param, and the tab list is links
+
+- Date: 2026-12-01
+- Question: 10
+- Decision: A route's tabs live in the URL as a search param (Cap Table: `?view=stakeholder`). The default tab is left out of the URL. The tab list is a `<nav>` of links with `aria-current="page"`, not ARIA `role="tab"`, because each tab is its own URL. `+page.ts` loads only the open tab's data. Distributions' two tab lists (Offering × Capital activity) become two params the same way.
+- Why: it matches "one route per frame" (question 1). Back, reload and shared links keep the tab. Two independent tab lists fit params, but would need a route for every combination if they were nested routes.
+- Figma reference: `Tab List - Cap table view` (67:218)
+- Applies to main repo: yes. If one tab grows its own sub-pages, it can become a nested route then.
+
+### URL holds what changes the data; local state holds presentation
+
+- Date: 2026-12-01
+- Question: 14
+- Decision: Tab, filters and page number live in the URL (Cap Table: `?view=`, `?as-of=`, `?page=`). Each route has a `params.ts` that parses them, with bad values falling back to defaults, and builds links with `hrefWith()`. Changing a tab or filter drops `page`. Filters are a GET `<form>`, so SvelteKit turns the submit into a client navigation and the form works as plain HTML too. The stubs take the parsed values (`listStakeholders({ asOf, page })`), like the future API. State that only changes how the same data is drawn stays in component `$state` (the Cap Table chart type, like the collapsed rail). Sorting goes in the URL by the same rule when it's wired.
+- Why: `load` and links read one source, and paging and filtering are server-side in production (plan section 10). Paging was tested on the By stakeholder tab, because Figma draws no pager.
+- Figma reference: `Cap Table` (67:2)
+- Applies to main repo: yes
+
+### No shared table component; tables are plain `<table>` per screen
+
+- Date: 2026-12-01
+- Question: 11
+- Decision: Each screen writes its own `<table>`: `<th scope="row">` for the row's name cell, `<tfoot>` for totals, an actions column of icon buttons labelled "Actions for <row>". Only the pieces around tables are shared: `ui/Await` (loading and error), `hrefWith()` (URL state) and `Pager` (paging links). `Pager` stays in the Cap Table folder until a second screen needs it.
+- Why: the two tables built so far (Portfolio holdings, Cap Table share classes) share almost nothing: different columns, cell contents, header buttons and footer. A column-config table component would need a snippet for nearly every cell.
+- Figma reference: `Section - Holdings table` (40:274), Share Class table (67:341)
+- Applies to main repo: yes. Check again once the Investors, Order History and Transfer History tables exist.
+
 ---
 
 ## Open questions (need a design answer)
@@ -188,6 +215,10 @@ Add new entries at the bottom. One entry per decision.
 | 13  | Each Portfolio holding row is drawn as a button (`Button - Open Jersey`). What does it open? There's no holding-detail frame.                                                                                                                                                                                                                         | `Portfolio-Portfolio` (40:366)                        | 2026-12-01 |        |
 | 14  | The Portfolio balance heading is a menu button ("Net worth" with a chevron). What other balance views does it offer?                                                                                                                                                                                                                                  | `Button - Select balance view` (40:185)               | 2026-12-01 |        |
 | 15  | Where do "Chat with us" and "Help centre" in the Portfolio sidebar go? Both have an external-link icon. Is Help centre the same as the Help & Support page?                                                                                                                                                                                           | `Portfolio-Portfolio` (40:602)                        | 2026-12-01 |        |
+| 16  | No pager is drawn on Cap Table (or any table). Which Cap Table tabs page, and where does the pager go? The prototype puts Previous / Page X of Y / Next under the By stakeholder table.                                                                                                                                                               | `Cap Table` (67:2)                                    | 2026-12-01 |        |
+| 17  | Only the "By share class" tab of Cap Table is drawn, with the pie charts. By stakeholder, By issuance, Access and the bar-chart view aren't. Will they be designed?                                                                                                                                                                                   | `Cap Table` (67:2)                                    | 2026-12-01 |        |
+| 18  | Cap Table controls that open something with no frame: the "As of" date picker, Export (format, and does it go to the top bar's Downloads?), the row actions menu, the table options menu and the "?" help popovers.                                                                                                                                   | `Cap Table` (67:239, 67:233, 67:405, 67:377, 67:351)  | 2026-12-01 |        |
+| 19  | Number formats differ by portal: investor frames show `2.035,00 €` (German style), issuer frames show `€9,850,600.00` (English style). Is the format per user locale, per club or per portal? The prototype uses the browser's locale for both (ties to plan question 16).                                                                            | `Portfolio-Portfolio`, `Cap Table`                    | 2026-12-01 |        |
 
 ---
 
@@ -214,11 +245,11 @@ From `docs/prototype_plan.md` section 7. Tick each one when it has a decision en
 - [x] 7. Selected nav item
 - [x] 8. Pinned and open groups
 - [ ] 9. Shared vs route-local components
-- [ ] 10. Tabs (URL or component state)
-- [ ] 11. Shared table
+- [x] 10. Tabs (URL or component state)
+- [x] 11. Shared table
 - [x] 12. Load functions for every page
 - [x] 13. Skeletons, empty and error states
-- [ ] 14. Paging and filters in the URL
+- [x] 14. Paging and filters in the URL
 - [ ] 15. Overlays
 - [ ] 16. i18n now or later
 - [ ] 17. Per-club branding
