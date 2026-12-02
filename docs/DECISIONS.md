@@ -112,6 +112,24 @@ Add new entries at the bottom. One entry per decision.
 - Figma reference: the highlighted Portfolio and Dashboard links in `Navigation - *`
 - Applies to main repo: yes
 
+### Rail collapse is shell state, not URL or stored
+
+- Date: 2026-12-01
+- Question: 6
+- Decision: `src/lib/components/shell/shell-state.svelte.ts` holds `shell.collapsed` in module-level `$state`. The collapse button toggles it and sets `aria-expanded`. Collapsed, the sidebar shows icons only, with `aria-label` on each link so links keep an accessible name. The state survives page changes and switching portals, and resets on reload.
+- Why: collapse is a view preference, not a place, so it doesn't belong in the URL. The plan's `Shell state` variables don't exist in the Figma file (open question 11), so there's no design to match yet.
+- Figma reference: `Button - Collapse sidebar` (40:23, 65:23)
+- Applies to main repo: yes, but persist it there (`localStorage`, or a cookie if the portals are ever server-rendered).
+
+### Nav groups start open; the user's closed groups are remembered
+
+- Date: 2026-12-01
+- Question: 8
+- Decision: Primary Market and Secondary Market start open, as Figma draws them. Each has a "Hide / Show <group>" button with `aria-expanded` and `aria-controls`. Closed groups are kept in a `SvelteSet` in `shell-state.svelte.ts`. A group stays closed even when the current page is inside it. Pinned groups aren't built: no frame shows pinning, and there's no Documents group in either sidebar (open questions 2 and 12).
+- Why: it matches the Figma default and keeps state out of the URL. It's the same kind of view preference as the collapsed rail.
+- Figma reference: `Button - Hide Primary Market` (40:57), `Button - Hide Secondary Market` (40:81)
+- Applies to main repo: yes for open/closed. Pinning waits for a design.
+
 ---
 
 ## Open questions (need a design answer)
@@ -128,6 +146,8 @@ Add new entries at the bottom. One entry per decision.
 | 8   | The issuer Dashboard nav link shows a count badge ("19"). What does it count, and does any other nav link get one?                                                                                                                                                                                                                                    | `Navigation - Issuer navigation`                      | 2026-12-01 |        |
 | 9   | The investor sidebar draws Primary Market and Secondary Market as links as well as collapsible groups, but there are no pages for them. Should the label link somewhere (for example the first page in the group), or only open and close the group? The prototype renders it as plain text.                                                          | `Navigation - Investor navigation` (40:49, 40:72)     | 2026-12-01 |        |
 | 10  | In most issuer frames the More group (Advisory, Help & Support, Resources) sits below the account button and its labels are cut off. In `Securities-Detail` it sits above the account button. Which is right? The prototype follows `Securities-Detail`.                                                                                              | `Navigation - Issuer navigation` (65:10 vs 172:4)     | 2026-12-01 |        |
+| 11  | There's no collapsed-sidebar design, and the `Shell state` variables the plan mentions don't exist in the file. What does the collapsed sidebar show, and how do groups (Primary Market, Secondary Market) behave in it? The prototype shows icons only and hides group links.                                                                        | `Button - Collapse sidebar`                           | 2026-12-01 |        |
+| 12  | The plan (question 8) mentions pinned groups (Documents, Primary, Secondary). No frame shows pinning. Is it still planned, and where does the pin control go?                                                                                                                                                                                         | none                                                  | 2026-12-01 |        |
 
 ---
 
@@ -150,9 +170,9 @@ From `docs/prototype_plan.md` section 7. Tick each one when it has a decision en
 - [x] 3. One app layout or one layout group per role
 - [x] 4. Shell component split
 - [x] 5. Where nav config lives
-- [ ] 6. Rail collapse state
+- [x] 6. Rail collapse state
 - [x] 7. Selected nav item
-- [ ] 8. Pinned and open groups
+- [x] 8. Pinned and open groups
 - [ ] 9. Shared vs route-local components
 - [ ] 10. Tabs (URL or component state)
 - [ ] 11. Shared table
