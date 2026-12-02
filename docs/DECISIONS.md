@@ -253,3 +253,32 @@ From `docs/prototype_plan.md` section 7. Tick each one when it has a decision en
 - [ ] 15. Overlays
 - [ ] 16. i18n now or later
 - [ ] 17. Per-club branding
+
+---
+
+## Midpoint review (2026-12-01)
+
+Two screens built end to end: investor Portfolio (five sections, chart range in the URL) and issuer Cap Table (tabs, filter and paging in the URL). The question is whether the route → `load` → stub → components pattern holds before it's copied to the other ~30 screens.
+
+**Verdict: the structure holds. Go on to phase 6.** The team should confirm this before phase 6 starts. The midpoint rule only applies if the structure is wrong, and nothing below needs a structural change.
+
+**What held**
+
+- Neither screen needed a change to the shell, the layouts, `nav.ts` or the route tree.
+- `+page.ts` returning un-awaited promises keeps the shell instant. Checked in headless Chrome: at 300 ms the shell and all section headings are drawn, with skeletons in the content; by 600 ms the data is in.
+- `ui/Await` covered every section's loading and error state with no special cases. The stub mode was checked by forcing `error` and `empty`: every section showed its own error and Retry, and the shell stayed. Lists showed their empty states.
+- URL state (`params.ts` plus `hrefWith()`) handled tabs, a date filter and paging. Links keep the other params, a tab or filter change drops `page`, and bad values (`?page=99`, `?view=nope`) fall back safely.
+- Components that take resolved data were simple to write and have no data-fetching code to remove later.
+
+**Problems to fix or watch**
+
+1. **A param change reloads the whole page.** Changing `?range=` on Portfolio reruns its `load`, so every section shows its skeleton again, not only the chart. Cap Table is fine because only the open tab loads. For the main repo: keep showing the old values while new ones load, or split data that changes on its own from the rest.
+2. **Figma gaps are the bottleneck, not code.** Two screens produced seven open questions (13–19), mostly controls that open something with no frame. Expect the same on the other screens. Placement-only answers are enough for the prototype.
+3. **ESLint disagrees with `svelte-check`.** `bun run lint` reports 11 errors, `svelte-check` 0. `svelte/no-navigation-without-resolve` flags `hrefWith()` links: they're built from `page.url`, which is already resolved, but the rule can't see that. Typed lint also reads `Await` snippet parameters as `any`, while `svelte-check` infers them. Lint is optional here, but the main repo will need a decision: a wrapper the rule accepts, or a per-line disable.
+4. **Number format differs by portal in Figma** (open question 19). Settle it with i18n (plan question 16) before more money columns get built.
+5. **Not tested:** the stub mode dropdown, collapse and group buttons, and the as-of form were not clicked in a real browser (no browser automation in this session). The states they produce were checked by setting them directly.
+
+**Before phase 6**
+
+- Move `Pager` to `lib/components/ui` in its own commit when Investors needs it.
+- Keep one commit per screen, with its `SCREENS.md` row and open questions.
