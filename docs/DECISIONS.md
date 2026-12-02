@@ -85,6 +85,15 @@ Add new entries at the bottom. One entry per decision.
 - Figma reference: none
 - Applies to main repo: yes, if `forza` is on SvelteKit 3
 
+### Nav config: one typed file, role → portal
+
+- Date: 2026-12-01
+- Question: 5
+- Decision: `src/lib/nav.ts` exports `navFor(role)`, which returns the portal label, home link and a list of sections. A section has an optional heading and items. An item is a link or a collapsible group of links. Every `href` comes from `resolve()` and is typed as `ResolvedPathname`, so a renamed route breaks the type check.
+- Why: both Figma sidebars are built from the same parts (headed or unheaded sections, links, groups), so one shape covers both roles, and one sidebar component can render either.
+- Figma reference: `Navigation - Investor navigation` (40:10), `Navigation - Issuer navigation` (65:10)
+- Applies to main repo: yes
+
 ---
 
 ## Open questions (need a design answer)
@@ -98,6 +107,7 @@ Add new entries at the bottom. One entry per decision.
 | 5   | There's no issuer Profile menu frame. Does the issuer get the same menu as the investor (Profile, Settings, Documents, Shortcuts, Appearance, Language, Log out)?                                                                                                                                                                                     | none (investor version is `Overlay-Profile menu`)     | 2026-12-01 |        |
 | 6   | The file has no `Shell/*` components (no components or instances at all). Is there a separate library file with them, or should the shell come from the layers drawn in each frame (`Header`, `Footer - Footer`, `Navigation - *`)?                                                                                                                   | all frames                                            | 2026-12-01 |        |
 | 7   | Where do Deposit and Sign & Invest open from? Deposit is drawn over Portfolio and Sign & Invest over My Investments, but the frames don't show which button opens them.                                                                                                                                                                               | `Overlay-Deposit`, `Overlay-Investment Sign & Invest` | 2026-12-01 |        |
+| 8   | The issuer Dashboard nav link shows a count badge ("19"). What does it count, and does any other nav link get one?                                                                                                                                                                                                                                    | `Navigation - Issuer navigation`                      | 2026-12-01 |        |
 
 ---
 
@@ -119,7 +129,7 @@ From `docs/prototype_plan.md` section 7. Tick each one when it has a decision en
 - [x] 2. Public, app and role shell layout nesting
 - [x] 3. One app layout or one layout group per role
 - [ ] 4. Shell component split
-- [ ] 5. Where nav config lives
+- [x] 5. Where nav config lives
 - [ ] 6. Rail collapse state
 - [ ] 7. Selected nav item
 - [ ] 8. Pinned and open groups
