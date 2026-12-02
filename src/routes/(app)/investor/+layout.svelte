@@ -1,5 +1,6 @@
 <script lang="ts">
 	import RoleSwitcher from '#lib/components/dev/RoleSwitcher.svelte';
+	import StubModeSwitcher from '#lib/components/dev/StubModeSwitcher.svelte';
 	import Footer from '#lib/components/shell/Footer.svelte';
 	import Screen from '#lib/components/shell/Screen.svelte';
 	import Sidebar from '#lib/components/shell/Sidebar.svelte';
@@ -15,7 +16,7 @@
 		<Sidebar portal={navFor('investor')} />
 	{/snippet}
 	{#snippet topbar()}
-		<Topbar><RoleSwitcher current="investor" /></Topbar>
+		<Topbar><StubModeSwitcher /><RoleSwitcher current="investor" /></Topbar>
 	{/snippet}
 	{#snippet footer()}
 		<Footer />

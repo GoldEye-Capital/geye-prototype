@@ -139,6 +139,34 @@ Add new entries at the bottom. One entry per decision.
 - Figma reference: none
 - Applies to main repo: yes for one function per call and types next to them. The stub mode stays in the prototype.
 
+### Every page loads through `+page.ts`, one promise per section
+
+- Date: 2026-12-01
+- Question: 12
+- Decision: Each page with data has a `+page.ts` `load` that calls the stubs and returns their promises without awaiting them, one per section (Portfolio: `netWorth`, `holdings`, `distributions`, `wallet`). Values the page needs right away, like the parsed `range`, are returned plain. Components never call stubs.
+- Why: with `ssr = false`, SvelteKit renders nothing until every `load` returns. Awaiting the stubs would hold back the shell, which must render right away. Un-awaited promises let the load return at once, and each section fills in on its own. Portfolio has five independent sections, and the pattern fit all of them.
+- Figma reference: `Portfolio-Portfolio` (40:2)
+- Applies to main repo: yes. Await only what the whole page needs before it can render anything (for example an id that might 404).
+
+### Loading, empty and error states
+
+- Date: 2026-12-01
+- Question: 13
+- Decision: The page owns each section's frame (heading and layout) and wraps the section's content in `ui/Await.svelte`. `Await` shows the skeleton while loading and an error with a Retry button (`invalidateAll()`) when the promise rejects. Components get resolved data only. Empty states live in the component, because each list has its own message. Page-level errors (a `load` that throws) go to `+error.svelte` in each role folder, so they render inside the shell. The root `+error.svelte` stays for errors outside the portals.
+- Why: one component owns the loading and error markup, so it's decided once. Section headings stay visible while their content loads, so the page doesn't jump. Components that take plain data are easy to move to the main repo.
+- Figma reference: none (Figma draws no loading, empty or error states)
+- Applies to main repo: yes
+
+### Search params change through `hrefWith()`; chart range is in the URL
+
+- Date: 2026-12-01
+- Question: 14 (first case; Cap Table settles the rest)
+- Decision: State that changes which data loads lives in the URL. On Portfolio that's the chart range: `?range=3M`, read in `+page.ts`, with the default (1M, as drawn) left out of the URL. Range buttons are links with `aria-current`, `data-sveltekit-noscroll` and `data-sveltekit-replacestate`. `lib/url.ts` has `hrefWith(page.url, changes)`, which builds a link to the current page with some params set or removed. The holdings sort buttons aren't wired yet.
+- Why: the URL is the one place both `load` and the links can read. Back and shared links keep the range.
+- Figma reference: `Performance range` (40:225)
+- Applies to main repo: yes
+- Finding for the midpoint review: changing `?range=` reruns the whole Portfolio `load`, so every section shows its skeleton again, not only the chart. Fix options: move the chart to its own data source, or keep the old values while the new ones load.
+
 ---
 
 ## Open questions (need a design answer)
@@ -157,6 +185,9 @@ Add new entries at the bottom. One entry per decision.
 | 10  | In most issuer frames the More group (Advisory, Help & Support, Resources) sits below the account button and its labels are cut off. In `Securities-Detail` it sits above the account button. Which is right? The prototype follows `Securities-Detail`.                                                                                              | `Navigation - Issuer navigation` (65:10 vs 172:4)     | 2026-12-01 |        |
 | 11  | There's no collapsed-sidebar design, and the `Shell state` variables the plan mentions don't exist in the file. What does the collapsed sidebar show, and how do groups (Primary Market, Secondary Market) behave in it? The prototype shows icons only and hides group links.                                                                        | `Button - Collapse sidebar`                           | 2026-12-01 |        |
 | 12  | The plan (question 8) mentions pinned groups (Documents, Primary, Secondary). No frame shows pinning. Is it still planned, and where does the pin control go?                                                                                                                                                                                         | none                                                  | 2026-12-01 |        |
+| 13  | Each Portfolio holding row is drawn as a button (`Button - Open Jersey`). What does it open? There's no holding-detail frame.                                                                                                                                                                                                                         | `Portfolio-Portfolio` (40:366)                        | 2026-12-01 |        |
+| 14  | The Portfolio balance heading is a menu button ("Net worth" with a chevron). What other balance views does it offer?                                                                                                                                                                                                                                  | `Button - Select balance view` (40:185)               | 2026-12-01 |        |
+| 15  | Where do "Chat with us" and "Help centre" in the Portfolio sidebar go? Both have an external-link icon. Is Help centre the same as the Help & Support page?                                                                                                                                                                                           | `Portfolio-Portfolio` (40:602)                        | 2026-12-01 |        |
 
 ---
 
@@ -185,8 +216,8 @@ From `docs/prototype_plan.md` section 7. Tick each one when it has a decision en
 - [ ] 9. Shared vs route-local components
 - [ ] 10. Tabs (URL or component state)
 - [ ] 11. Shared table
-- [ ] 12. Load functions for every page
-- [ ] 13. Skeletons, empty and error states
+- [x] 12. Load functions for every page
+- [x] 13. Skeletons, empty and error states
 - [ ] 14. Paging and filters in the URL
 - [ ] 15. Overlays
 - [ ] 16. i18n now or later

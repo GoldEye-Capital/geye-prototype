@@ -10,20 +10,20 @@ One row per Figma frame. Build the list from Figma with the Figma MCP (file `mZU
 
 ## Investor Portal (Figma page `0:1`)
 
-| Figma frame                         | Node ID | Route                                         | Status      | Notes                                         |
-| ----------------------------------- | ------- | --------------------------------------------- | ----------- | --------------------------------------------- |
-| `Portfolio-Portfolio`               | `40:2`  | `/investor/portfolio`                         | in progress | Section and page share a name: one segment    |
-| `Primary Market-My Investments`     | `42:2`  | `/investor/primary-market/my-investments`     | in progress |                                               |
-| `Primary Market-Invest`             | `44:2`  | `/investor/primary-market/invest`             | in progress | Opens the Invest offering dropdown overlay    |
-| `Secondary Market-My Positions`     | `46:2`  | `/investor/secondary-market/my-positions`     | in progress |                                               |
-| `Secondary Market-Order History`    | `48:2`  | `/investor/secondary-market/order-history`    | in progress | Paging and filters in the URL                 |
-| `Secondary Market-Transfer History` | `50:2`  | `/investor/secondary-market/transfer-history` | in progress | Paging and filters in the URL                 |
-| `More-History`                      | `52:2`  | `/investor/history`                           | in progress | "More" is a sidebar group, not a URL segment  |
-| `More-Move`                         | `55:2`  | `/investor/move`                              | in progress |                                               |
-| `More-Help & Support`               | `57:2`  | `/investor/help`                              | in progress |                                               |
-| `Account-Account`                   | `59:2`  | `/investor/account`                           | in progress | Not in the sidebar. Reached from Profile menu |
-| `Account-Settings`                  | `61:2`  | `/investor/account/settings`                  | in progress | Not in the sidebar. Reached from Profile menu |
-| `Account-Documents`                 | `63:2`  | `/investor/account/documents`                 | in progress | Not in the sidebar. Reached from Profile menu |
+| Figma frame                         | Node ID | Route                                         | Status      | Notes                                                                                                                                      |
+| ----------------------------------- | ------- | --------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Portfolio-Portfolio`               | `40:2`  | `/investor/portfolio`                         | placed      | Section and page share a name: one segment. Five sections, each loads on its own. Chart range in the URL (`?range=`). Open questions 13–15 |
+| `Primary Market-My Investments`     | `42:2`  | `/investor/primary-market/my-investments`     | in progress |                                                                                                                                            |
+| `Primary Market-Invest`             | `44:2`  | `/investor/primary-market/invest`             | in progress | Opens the Invest offering dropdown overlay                                                                                                 |
+| `Secondary Market-My Positions`     | `46:2`  | `/investor/secondary-market/my-positions`     | in progress |                                                                                                                                            |
+| `Secondary Market-Order History`    | `48:2`  | `/investor/secondary-market/order-history`    | in progress | Paging and filters in the URL                                                                                                              |
+| `Secondary Market-Transfer History` | `50:2`  | `/investor/secondary-market/transfer-history` | in progress | Paging and filters in the URL                                                                                                              |
+| `More-History`                      | `52:2`  | `/investor/history`                           | in progress | "More" is a sidebar group, not a URL segment                                                                                               |
+| `More-Move`                         | `55:2`  | `/investor/move`                              | in progress |                                                                                                                                            |
+| `More-Help & Support`               | `57:2`  | `/investor/help`                              | in progress |                                                                                                                                            |
+| `Account-Account`                   | `59:2`  | `/investor/account`                           | in progress | Not in the sidebar. Reached from Profile menu                                                                                              |
+| `Account-Settings`                  | `61:2`  | `/investor/account/settings`                  | in progress | Not in the sidebar. Reached from Profile menu                                                                                              |
+| `Account-Documents`                 | `63:2`  | `/investor/account/documents`                 | in progress | Not in the sidebar. Reached from Profile menu                                                                                              |
 
 ## Issuer Portal (Figma page `2:2`)
 
@@ -65,13 +65,13 @@ No designs (open question 1). Bare placeholders only.
 
 Overlay frames sit on the Investor page only. The issuer has no overlay frames.
 
-| Figma frame                        | Node ID | Opened from                                          | URL state | Status | Notes                                                                                   |
-| ---------------------------------- | ------- | ---------------------------------------------------- | --------- | ------ | --------------------------------------------------------------------------------------- |
-| `Overlay-Profile menu` (investor)  | `170:4` | Investor sidebar account button                      |           | todo   | Items: Profile, Settings, Documents, Shortcuts, Appearance, Language, Log out           |
-| Profile menu (issuer)              | none    | Issuer rail account button                           |           | todo   | No Figma frame. Open question 5                                                         |
-| `Overlay-Deposit`                  | `167:2` | Not clear from the frame (drawn over Portfolio)      |           | todo   |                                                                                         |
-| `Overlay-Investment Sign & Invest` | `164:2` | Not clear from the frame (drawn over My Investments) |           | todo   |                                                                                         |
-| `Overlay-Invest offering dropdown` | `174:4` | `Primary Market-Invest`                              |           | todo   | Not in the plan's overlay list. May be a dropdown, not a URL overlay (plan question 15) |
+| Figma frame                        | Node ID | Opened from                                                              | URL state | Status | Notes                                                                                   |
+| ---------------------------------- | ------- | ------------------------------------------------------------------------ | --------- | ------ | --------------------------------------------------------------------------------------- |
+| `Overlay-Profile menu` (investor)  | `170:4` | Investor sidebar account button                                          |           | todo   | Items: Profile, Settings, Documents, Shortcuts, Appearance, Language, Log out           |
+| Profile menu (issuer)              | none    | Issuer rail account button                                               |           | todo   | No Figma frame. Open question 5                                                         |
+| `Overlay-Deposit`                  | `167:2` | Probably Portfolio wallet "Add funds" (40:591). Button placed, not wired |           | todo   | Open question 7                                                                         |
+| `Overlay-Investment Sign & Invest` | `164:2` | Not clear from the frame (drawn over My Investments)                     |           | todo   |                                                                                         |
+| `Overlay-Invest offering dropdown` | `174:4` | `Primary Market-Invest`                                                  |           | todo   | Not in the plan's overlay list. May be a dropdown, not a URL overlay (plan question 15) |
 
 ## Shell components
 
