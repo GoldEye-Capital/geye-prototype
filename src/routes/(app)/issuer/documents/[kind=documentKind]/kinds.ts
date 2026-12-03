@@ -1,4 +1,4 @@
-import type { DocumentKind } from '#lib/stubs/issuer-documents.ts';
+import type { DocumentKind } from '#lib/document-kinds.ts';
 
 // What differs between the seven Documents frames: title, tabs and columns.
 // The first tab is the default. Every table starts with Name and ends with View.

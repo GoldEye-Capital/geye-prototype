@@ -1,24 +1,9 @@
+import type { DocumentKind } from '#lib/document-kinds.ts';
 import { delayList } from './delay.ts';
 
 // Issuer Documents: seven Figma frames with one structure (`Documents-Statements`
 // 73:2, `-Agreements` 75:2, `-Financials` 76:2, `-Notices` 77:2,
 // `-Reports & Letters` 78:2, `-Fact sheets` 79:2, `-Tax documents` 80:2).
-
-export const documentKinds = [
-	'statements',
-	'agreements',
-	'financials',
-	'notices',
-	'reports-letters',
-	'fact-sheets',
-	'tax-documents'
-] as const;
-
-export type DocumentKind = (typeof documentKinds)[number];
-
-export function isDocumentKind(value: string): value is DocumentKind {
-	return (documentKinds as readonly string[]).includes(value);
-}
 
 /**
  * One row. Every frame's table is a name, two or three plain text or date
