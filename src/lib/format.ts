@@ -30,3 +30,12 @@ export function formatDate(iso: string): string {
 		new Date(iso)
 	);
 }
+
+/** Month and day only, for example "Sep 30". */
+export function formatShortDate(iso: string): string {
+	return new Intl.DateTimeFormat(undefined, {
+		month: 'short',
+		day: 'numeric',
+		timeZone: 'UTC'
+	}).format(new Date(iso));
+}
