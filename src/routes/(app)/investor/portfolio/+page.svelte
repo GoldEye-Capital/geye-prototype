@@ -5,7 +5,7 @@
 	import BalanceOverview from './BalanceOverview.svelte';
 	import ClubOfferings from './ClubOfferings.svelte';
 	import DistributionsSummary from './DistributionsSummary.svelte';
-	import HelpLinks from './HelpLinks.svelte';
+	import HelpLinks from '#lib/components/ui/HelpLinks.svelte';
 	import HoldingsTable from './HoldingsTable.svelte';
 	import PerformanceRange from './PerformanceRange.svelte';
 	import type { PageProps } from './$types';

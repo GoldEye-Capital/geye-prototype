@@ -9,5 +9,5 @@
 
 <section role="status" aria-label="Coming next">
 	<p><strong>Coming next</strong></p>
-	<p>Payment methods, add funds, withdraw, and tax docu[ments: rest of the notice text]</p>
+	<p>Payment methods, add funds, withdraw, and tax documents [rest of the notice text]</p>
 </section>

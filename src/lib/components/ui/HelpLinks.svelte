@@ -1,5 +1,6 @@
 <script lang="ts">
-	// Figma: "How can we help?" in the Portfolio sidebar (40:602). Static content.
+	// Figma: "How can we help?" in the Portfolio sidebar (40:602) and the Settings
+	// sidebar (61:371, 85:395). Static content.
 	// Where Chat and Help centre go isn't specified (open question 15).
 </script>
 
