@@ -1,4 +1,5 @@
 import { parseOverlay } from '#lib/overlay.ts';
+import { getInvestment } from '#lib/stubs/investments.ts';
 import { getWallet, listFundingAccounts } from '#lib/stubs/wallet.ts';
 import type { LayoutLoad } from './$types';
 
@@ -8,6 +9,8 @@ import type { LayoutLoad } from './$types';
 export const load: LayoutLoad = ({ url }) => {
 	const overlay = parseOverlay(url.searchParams);
 	if (overlay?.id === 'deposit') return { overlay, deposit: loadDeposit() };
+	if (overlay?.id === 'sign-invest')
+		return { overlay, investment: getInvestment(overlay.investment) };
 	return { overlay };
 };
 

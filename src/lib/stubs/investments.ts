@@ -1,4 +1,4 @@
-import { delay, delayList } from './delay.ts';
+import { delay, delayAction, delayList } from './delay.ts';
 import { eur, type Money } from './money.ts';
 
 // Investor My Investments (Figma `Primary Market-My Investments`, 42:2).
@@ -48,6 +48,9 @@ const completed: Investment[] = [
 	row('inv-6', '2026-10-03', 'Ticketing', 'EXFC-T', 3, 25, 'Funded')
 ];
 
+/** Loads that list investments declare this, so signing can rerun just them. */
+export const INVESTMENTS_DEPENDENCY = 'app:investments';
+
 /** One call with a status filter: the two lists are the same rows in different states. */
 export function listInvestments(query: { status: InvestmentStatus }): Promise<Investment[]> {
 	return delayList(query.status === 'pending' ? pending : completed);
@@ -73,4 +76,23 @@ function row(
 		paymentMethod: 'WIRE',
 		paymentStatus
 	};
+}
+
+/** Figma: the summary in `Overlay-Investment Sign & Invest` (164:556). Resolves `null` for an unknown id. */
+export function getInvestment(id: string): Promise<Investment | null> {
+	return delay([...pending, ...completed].find((i) => i.id === id) ?? null);
+}
+
+/**
+ * A money action: sign the subscription agreement for a pending investment.
+ * What state a signed investment is in isn't drawn (open question 33); the stub
+ * moves it from Pending to Completed so the change is visible.
+ */
+export function signInvestment(input: { id: string; fullName: string }): Promise<void> {
+	return delayAction(() => {
+		const index = pending.findIndex((i) => i.id === input.id);
+		if (index === -1) throw new Error('[Stub error: investment is not pending]');
+		const [signed] = pending.splice(index, 1);
+		completed.unshift({ ...signed, paymentStatus: 'Funded' });
+	});
 }

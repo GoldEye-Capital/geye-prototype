@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { formatDate, formatMoney, formatNumber } from '#lib/format.ts';
+	import { openOverlay } from '#lib/overlay.ts';
 	import type { Investment } from '#lib/stubs/investments.ts';
 
 	// Figma: the Pending Investments (42:205) and Completed (42:331) lists. Same
@@ -40,9 +41,14 @@
 					<td>{row.paymentMethod}</td>
 					{#if pending}
 						<td>
-							<!-- Complete probably opens Overlay-Investment Sign & Invest, which is drawn
-							over this frame (open question 7). Both are money actions, wired in phase 7. -->
-							<button type="button">Complete</button>
+							<!-- Complete opens Overlay-Investment Sign & Invest, which is drawn over
+							this frame (open question 7). Cancel has no frame. -->
+							<button
+								type="button"
+								onclick={() => void openOverlay({ id: 'sign-invest', investment: row.id })}
+							>
+								Complete
+							</button>
 							<button type="button">Cancel</button>
 						</td>
 					{/if}

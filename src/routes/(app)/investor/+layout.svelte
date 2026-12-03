@@ -9,6 +9,7 @@
 	import DepositForm from '#lib/components/overlays/DepositForm.svelte';
 	import OverlayDialog from '#lib/components/overlays/OverlayDialog.svelte';
 	import ProfileMenu from '#lib/components/overlays/ProfileMenu.svelte';
+	import SignInvestForm from '#lib/components/overlays/SignInvestForm.svelte';
 	import { navFor } from '#lib/nav.ts';
 	import { closeOverlay, openOverlay } from '#lib/overlay.ts';
 	import type { LayoutProps } from './$types';
@@ -55,6 +56,15 @@
 					wallet={deposit.wallet}
 					onbusy={(value) => (busy = value)}
 				/>
+			{/snippet}
+		</Await>
+	</OverlayDialog>
+{:else if data.overlay?.id === 'sign-invest' && data.investment}
+	<!-- Figma draws this one as a full-height panel on the right, not a centred dialog. -->
+	<OverlayDialog eyebrow="Step 02: Sign & Invest" title="Review & Sign" {busy}>
+		<Await promise={data.investment} label="investment">
+			{#snippet children(investment)}
+				<SignInvestForm {investment} onbusy={(value) => (busy = value)} />
 			{/snippet}
 		</Await>
 	</OverlayDialog>
