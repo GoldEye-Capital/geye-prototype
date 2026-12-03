@@ -1,10 +1,11 @@
 <script lang="ts">
 	import Await from '#lib/components/ui/Await.svelte';
+	import GeneralPreferences from '#lib/components/ui/GeneralPreferences.svelte';
 	import HelpLinks from '#lib/components/ui/HelpLinks.svelte';
-	import GeneralPreferences from './GeneralPreferences.svelte';
-	import ProfileDetails from './ProfileDetails.svelte';
-	import SettingsNav from './SettingsNav.svelte';
-	import { sectionLabel } from './params.ts';
+	import ProfileDetails from '#lib/components/ui/ProfileDetails.svelte';
+	import SettingsNav from '#lib/components/ui/SettingsNav.svelte';
+	import { sectionLabel } from '#lib/settings-sections.ts';
+	import { investorSettings } from './sections.ts';
 	import type { PageProps } from './$types';
 
 	// Figma: `Account-Settings` (61:2). Three columns: section nav, the open
@@ -13,11 +14,11 @@
 </script>
 
 <div class="columns">
-	<SettingsNav current={data.section} />
+	<SettingsNav groups={investorSettings} current={data.section} />
 
 	<section aria-labelledby="section-heading">
 		<header>
-			<h1 id="section-heading">{sectionLabel(data.section)}</h1>
+			<h1 id="section-heading">{sectionLabel(investorSettings, data.section)}</h1>
 			{#if data.section === 'profile'}
 				<p>[Section intro: review the identity and contact information on your account]</p>
 			{/if}
@@ -29,7 +30,9 @@
 				{/snippet}
 			</Await>
 		{:else}
-			<p>[{sectionLabel(data.section)}: not designed in Figma (open question 23)]</p>
+			<p>
+				[{sectionLabel(investorSettings, data.section)}: not designed in Figma (open question 23)]
+			</p>
 		{/if}
 	</section>
 

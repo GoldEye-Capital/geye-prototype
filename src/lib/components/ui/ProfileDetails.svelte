@@ -2,7 +2,8 @@
 	import { formatDate } from '#lib/format.ts';
 	import type { Profile } from '#lib/stubs/settings.ts';
 
-	// Figma: the three sections of Profile & identity (61:222, 61:261, 61:292).
+	// Figma: the three sections of Profile & identity (61:222, 61:261, 61:292), drawn
+	// the same on issuer Settings (85:246, 85:285, 85:316).
 	// Each "Request a … change" link's destination isn't drawn (open question 23).
 	let { profile }: { profile: Profile } = $props();
 </script>

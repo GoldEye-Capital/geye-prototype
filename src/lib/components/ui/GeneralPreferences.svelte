@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Preferences } from '#lib/stubs/settings.ts';
 
-	// Figma: `General preferences` (61:330). Each button opens a picker that isn't
+	// Figma: `General preferences` (investor 61:330, issuer 85:354). Each button opens a picker that isn't
 	// drawn (open question 23).
 	let { preferences }: { preferences: Preferences } = $props();
 </script>
