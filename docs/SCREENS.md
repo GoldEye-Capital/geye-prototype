@@ -22,7 +22,7 @@ One row per Figma frame. Build the list from Figma with the Figma MCP (file `mZU
 | `More-Move`                         | `55:2`  | `/investor/move`                              | placed      | Static: no data drawn. Deposit wired in phase 7. Undrawn link targets are `#not-designed`. Open question 22                                          |
 | `More-Help & Support`               | `57:2`  | `/investor/help`                              | placed      | Static: no `+page.ts`. Undrawn link targets are `#not-designed`. Open question 22                                                                    |
 | `Account-Account`                   | `59:2`  | `/investor/account`                           | placed      | Static "Coming next" notice, as drawn. Not in the sidebar. Reached from Profile menu                                                                 |
-| `Account-Settings`                  | `61:2`  | `/investor/account/settings`                  | in progress | Not in the sidebar. Reached from Profile menu                                                                                                        |
+| `Account-Settings`                  | `61:2`  | `/investor/account/settings`                  | placed      | Not in the sidebar. Reached from Profile menu. Section nav is `?section=`; only Profile & identity is drawn. Open question 23                        |
 | `Account-Documents`                 | `63:2`  | `/investor/account/documents`                 | in progress | Not in the sidebar. Reached from Profile menu                                                                                                        |
 
 ## Issuer Portal (Figma page `2:2`)
