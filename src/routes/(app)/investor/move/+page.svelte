@@ -1,3 +1,7 @@
+<script lang="ts">
+	import { openOverlay } from '#lib/overlay.ts';
+</script>
+
 <!--
 	Figma: `More-Move` (55:2). No data is drawn: Linked accounts and Completed
 	transfers show only their headings, so there's no `+page.ts` yet. Links whose
@@ -9,8 +13,9 @@
 <h1>Move</h1>
 
 <section aria-label="Move money">
-	<!-- Deposit opens Overlay-Deposit, wired in phase 7. -->
-	<button type="button">[Deposit icon] Deposit</button>
+	<button type="button" onclick={() => void openOverlay({ id: 'deposit' })}>
+		[Deposit icon] Deposit
+	</button>
 	<button type="button">[Withdraw icon] Withdraw</button>
 	<button type="button">[Transfer icon] Transfer</button>
 </section>

@@ -5,12 +5,18 @@
 	import Screen from '#lib/components/shell/Screen.svelte';
 	import Sidebar from '#lib/components/shell/Sidebar.svelte';
 	import Topbar from '#lib/components/shell/Topbar.svelte';
+	import Await from '#lib/components/ui/Await.svelte';
+	import DepositForm from '#lib/components/overlays/DepositForm.svelte';
+	import OverlayDialog from '#lib/components/overlays/OverlayDialog.svelte';
 	import ProfileMenu from '#lib/components/overlays/ProfileMenu.svelte';
 	import { navFor } from '#lib/nav.ts';
 	import { closeOverlay, openOverlay } from '#lib/overlay.ts';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
+
+	// A pending money action blocks closing its dialog.
+	let busy = $state(false);
 
 	// The account button toggles the Profile menu.
 	function toggleProfileMenu() {
@@ -40,4 +46,16 @@
 <!-- Overlays render over any investor page; which one is open comes from the URL. -->
 {#if data.overlay?.id === 'profile-menu'}
 	<ProfileMenu />
+{:else if data.overlay?.id === 'deposit' && data.deposit}
+	<OverlayDialog title="Deposit" {busy}>
+		<Await promise={data.deposit} label="deposit form">
+			{#snippet children(deposit)}
+				<DepositForm
+					accounts={deposit.accounts}
+					wallet={deposit.wallet}
+					onbusy={(value) => (busy = value)}
+				/>
+			{/snippet}
+		</Await>
+	</OverlayDialog>
 {/if}

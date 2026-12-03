@@ -23,3 +23,13 @@ export async function delayList<T>(rows: T[]): Promise<T[]> {
 	await wait();
 	return stubSettings.mode === 'empty' ? [] : rows;
 }
+
+/**
+ * A fake write (a money action). Waits like a network call, can fail in `error`
+ * mode, and only then runs `apply`, so stub state never changes before the call
+ * "succeeds". Screens must not update before this resolves.
+ */
+export async function delayAction<T>(apply: () => T): Promise<T> {
+	await wait();
+	return apply();
+}
