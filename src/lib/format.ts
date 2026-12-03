@@ -39,3 +39,8 @@ export function formatShortDate(iso: string): string {
 		timeZone: 'UTC'
 	}).format(new Date(iso));
 }
+
+/** A coverage ratio, for example "1.82x". */
+export function formatRatio(value: number): string {
+	return `${new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(value)}x`;
+}

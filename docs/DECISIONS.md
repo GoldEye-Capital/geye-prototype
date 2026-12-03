@@ -146,7 +146,7 @@ Add new entries at the bottom. One entry per decision.
 - Decision: Each page with data has a `+page.ts` `load` that calls the stubs and returns their promises without awaiting them, one per section (Portfolio: `netWorth`, `holdings`, `distributions`, `wallet`). Values the page needs right away, like the parsed `range`, are returned plain. Components never call stubs.
 - Why: with `ssr = false`, SvelteKit renders nothing until every `load` returns. Awaiting the stubs would hold back the shell, which must render right away. Un-awaited promises let the load return at once, and each section fills in on its own. Portfolio has five independent sections, and the pattern fit all of them.
 - Figma reference: `Portfolio-Portfolio` (40:2)
-- Applies to main repo: yes. Await only what the whole page needs before it can render anything (for example an id that might 404).
+- Applies to main repo: yes. Await only what the whole page needs before it can render anything (for example an id that might 404). Securities detail does this: `load` awaits `getSecurity(id)` and throws `error(404)` for an unknown id, which renders in `issuer/+error.svelte` inside the shell. The six Overview sections are still un-awaited promises.
 
 ### Loading, empty and error states
 
