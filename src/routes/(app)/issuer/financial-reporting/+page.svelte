@@ -34,14 +34,14 @@
 			<input
 				type="search"
 				name="q"
-				placeholder={'Try searching for "cash distributed to holders"'}
+				placeholder="Try searching for "cash distributed to holders""
 				value={data.q ?? ''}
 			/>
 		</label>
 	</form>
 </div>
 
-{#if data.tab !== 'all' || !data.popular || !data.collections}
+{#if data.popular === undefined || data.collections === undefined}
 	<p>[Featured tab: not designed in Figma (open question 30)]</p>
 {:else}
 	<section aria-labelledby="popular-heading">

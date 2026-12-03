@@ -8,7 +8,9 @@
 </script>
 
 {#if rows.length === 0}
-	<p>{pending ? '[Empty state: no pending investments]' : '[Empty state: no completed investments]'}</p>
+	<p>
+		{pending ? '[Empty state: no pending investments]' : '[Empty state: no completed investments]'}
+	</p>
 {:else}
 	<table>
 		<thead>

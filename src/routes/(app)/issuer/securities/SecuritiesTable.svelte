@@ -38,7 +38,9 @@
 			{#each securities as security (security.id)}
 				<tr>
 					<th scope="row">
-						<a href={resolve('/(app)/issuer/securities/[id]', { id: security.id })}>{security.name}</a>
+						<a href={resolve('/(app)/issuer/securities/[id]', { id: security.id })}>
+							{security.name}
+						</a>
 						<span>{security.kind}</span>
 						<!-- The actions menu isn't drawn (open question 26). -->
 						<button type="button" aria-label="Actions for {security.name}">[More icon]</button>
