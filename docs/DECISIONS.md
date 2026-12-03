@@ -221,6 +221,15 @@ Add new entries at the bottom. One entry per decision.
 - Figma reference: `Documents-Statements` (73:2), `-Agreements` (75:2), `-Financials` (76:2), `-Notices` (77:2), `-Reports & Letters` (78:2), `-Fact sheets` (79:2), `-Tax documents` (80:2)
 - Applies to main repo: yes. Revisit if one kind gets its own layout or row actions.
 
+### Overlays live in a search param, loaded by the role layout; not shallow routing
+
+- Date: 2026-12-02
+- Question: 15
+- Decision: An open overlay is a search param on the current page: `?overlay=profile-menu`, `?overlay=deposit`, `?overlay=sign-invest&investment=inv-1`. `lib/overlay.ts` parses and builds these, and its `openOverlay()` does a normal client navigation with `goto(..., { reset: false, state: { overlayOpened: true } })`. The role layout's `+layout.ts` (`investor/+layout.ts`) reads the params and loads the overlay's data, and `investor/+layout.svelte` renders the open overlay over any page. `closeOverlay()` calls `history.back()` when the overlay was opened in-app (`App.PageState.overlayOpened`), so Close and Back do the same thing. When it was opened from a link or a reload, it replaces the entry with the page without the overlay.
+- Why: the plan proposed shallow routing (`pushState`, now `goto(..., { shallow: true })` in SvelteKit 3). Shallow navigation doesn't run `load`, so the overlay's data couldn't come from a load function, and after a reload `page.state` is gone, so the overlay would need a URL fallback anyway. A search param gives the three things the plan wanted (own URL, Back closes, links open it) and keeps data in `load`. SvelteKit reruns a load only when a search param it read changes, so opening an overlay reruns the small layout load but not the page's. Checked by click test on Portfolio: the open page isn't redrawn and shows no skeletons.
+- Figma reference: `Overlay-Profile menu` (170:4), `Overlay-Deposit` (167:2), `Overlay-Investment Sign & Invest` (164:2)
+- Applies to main repo: yes for dialogs. For the Profile menu, the plan asked for a URL, and the prototype gives it one, but a menu with a URL behaves oddly: a reload reopens it, and after following a menu link, Back reopens the menu. Recommendation: make menus plain popovers (no URL) and keep URLs for dialogs.
+
 ---
 
 ## Open questions (need a design answer)
@@ -257,6 +266,7 @@ Add new entries at the bottom. One entry per decision.
 | 28  | Issuer `Settings` looks copied from investor Settings: Club profile is selected, but the panels are the investor's personal profile ("Core details used for your investor profile.", date of birth, tax residency), and the help card says "Get help with your investor portal." What should Club profile show? Is the person's own profile also reachable for issuers?                                                                                                              | `Settings` (85:2)                                     | 2026-12-02 |        |
 | 29  | Issuer Documents (all seven frames): what do Manage documents, Create document and each row's View open? Are the Tax documents year tabs fixed or built from the documents that exist? Are the lists paged? Fact sheets has a single "All" tab: is a tab list needed there?                                                                                                                                                                                                          | `Documents-*` (73:2, 75:2–80:2)                       | 2026-12-02 |        |
 | 30  | Financial reporting: what does a report open (there's no report frame), and what do the report actions menu, View all reports and Try it now do? The Featured tab isn't drawn. Does the search cover all reports or only the open tab?                                                                                                                                                                                                                                               | `Financial reporting (off-rail)` (72:2)               | 2026-12-02 |        |
+| 31  | Profile menu: what do Shortcuts, Appearance and Language open (submenus, a dialog)? Does a click outside close it, and does it need a URL at all (see the overlay decision)? Should Profile go to the Account page?                                                                                                                                                                                                                                                                  | `Overlay-Profile menu` (170:578)                      | 2026-12-02 |        |
 
 ---
 
@@ -288,7 +298,7 @@ From `docs/prototype_plan.md` section 7. Tick each one when it has a decision en
 - [x] 12. Load functions for every page
 - [x] 13. Skeletons, empty and error states
 - [x] 14. Paging and filters in the URL
-- [ ] 15. Overlays
+- [x] 15. Overlays
 - [ ] 16. i18n now or later
 - [ ] 17. Per-club branding
 

@@ -7,7 +7,13 @@
 	// Figma: `Navigation - Investor navigation` and `Navigation - Issuer navigation`.
 	// One component for both portals; the items come from nav.ts.
 	// Collapsed shows icons only. Figma has no collapsed design (open question 11).
-	let { portal }: { portal: Portal } = $props();
+	// `onaccount` opens the Profile menu. The issuer has no Profile menu frame
+	// (open question 5), so the issuer layout doesn't pass it yet.
+	let {
+		portal,
+		onaccount,
+		accountOpen = false
+	}: { portal: Portal; onaccount?: () => void; accountOpen?: boolean } = $props();
 </script>
 
 {#snippet link(item: NavLink, withIcon: boolean)}
@@ -79,8 +85,13 @@
 		{/each}
 	</div>
 
-	<!-- Opens the Profile menu overlay (phase 7). -->
-	<button type="button" aria-label={shell.collapsed ? 'Account' : undefined}>
+	<button
+		type="button"
+		aria-label={shell.collapsed ? 'Account' : undefined}
+		aria-haspopup={onaccount ? 'true' : undefined}
+		aria-expanded={onaccount ? accountOpen : undefined}
+		onclick={onaccount}
+	>
 		[User initials]
 		{#if !shell.collapsed}[User name] [Account type]{/if}
 	</button>

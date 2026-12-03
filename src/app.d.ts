@@ -5,7 +5,10 @@ declare global {
 		// interface Error {}
 		// interface Locals {}
 		// interface PageData {}
-		// interface PageState {}
+		interface PageState {
+			/** Set on the history entry an overlay was opened into, so Close can go back. */
+			overlayOpened?: boolean;
+		}
 		// interface Platform {}
 	}
 }
