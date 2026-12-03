@@ -34,7 +34,7 @@
 			<input
 				type="search"
 				name="q"
-				placeholder="Try searching for "cash distributed to holders""
+				placeholder="Try searching for &quot;cash distributed to holders&quot;"
 				value={data.q ?? ''}
 			/>
 		</label>
