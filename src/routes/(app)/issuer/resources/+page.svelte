@@ -1,2 +1,2 @@
 <h1>Resources</h1>
-<p>[Placeholder: content of Figma frame "More-Resources" (84:2)]</p>
+<p>[Not designed: Figma frame "More-Resources" (84:2) is empty, shell only (open question 20)]</p>

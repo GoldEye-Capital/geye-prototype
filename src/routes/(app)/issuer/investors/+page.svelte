@@ -1,2 +1,2 @@
 <h1>Investors</h1>
-<p>[Placeholder: content of Figma frame "Investors" (93:427)]</p>
+<p>[Not designed: Figma frame "Investors" (93:427) is empty, shell only (open question 20)]</p>

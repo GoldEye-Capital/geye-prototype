@@ -1,2 +1,2 @@
 <h1>Raise Funds</h1>
-<p>[Placeholder: content of Figma frame "Raise Funds" (81:2)]</p>
+<p>[Not designed: Figma frame "Raise Funds" (81:2) is empty, shell only (open question 20)]</p>
