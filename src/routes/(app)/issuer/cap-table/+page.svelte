@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import AsOfFilter from '#lib/components/ui/AsOfFilter.svelte';
 	import Await from '#lib/components/ui/Await.svelte';
-	import AsOfFilter from './AsOfFilter.svelte';
 	import CapTableSummary from './CapTableSummary.svelte';
 	import CapTableTabs from './CapTableTabs.svelte';
 	import ChartTypeToggle, { type ChartType } from './ChartTypeToggle.svelte';
 	import ShareClassTable from './ShareClassTable.svelte';
 	import StakeholderTable from './StakeholderTable.svelte';
-	import { viewHref } from './params.ts';
+	import { viewHref, viewParam } from './params.ts';
 	import type { PageProps } from './$types';
 
 	// Figma: `Cap Table` (67:2). Only "By share class" is drawn.
@@ -26,7 +26,7 @@
 </div>
 
 <div class="toolbar">
-	<AsOfFilter asOf={data.asOf} view={data.view} />
+	<AsOfFilter asOf={data.asOf} keep={{ view: viewParam(data.view) }} />
 	{#if data.view === 'share-class'}
 		<ChartTypeToggle bind:value={chartType} />
 	{/if}

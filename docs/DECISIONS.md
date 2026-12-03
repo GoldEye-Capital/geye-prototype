@@ -198,7 +198,7 @@ Add new entries at the bottom. One entry per decision.
 
 - Date: 2026-12-02
 - Question: 9
-- Decision: A component starts in its screen's route folder. When a second screen needs it, it moves to `lib/components/ui` in its own `refactor:` commit, before the feature commit that uses it. A stub used by two screens moves to its own file the same way. First moves: `WalletCard` (Portfolio and Invest), with `getWallet()` moving from `stubs/portfolio.ts` to `stubs/wallet.ts`, and `Disclosures` (the same legal block at the foot of Portfolio and Invest). Then `HelpLinks` (Portfolio and both Settings frames).
+- Decision: A component starts in its screen's route folder. When a second screen needs it, it moves to `lib/components/ui` in its own `refactor:` commit, before the feature commit that uses it. A stub used by two screens moves to its own file the same way. First moves: `WalletCard` (Portfolio and Invest), with `getWallet()` moving from `stubs/portfolio.ts` to `stubs/wallet.ts`, and `Disclosures` (the same legal block at the foot of Portfolio and Invest). Then `HelpLinks` (Portfolio and both Settings frames). Then `AsOfFilter` (Cap Table and Securities). It took a Cap Table tab before; now the page passes the params to carry over (`keep`). Search param parsers used by two routes (`parseAsOf`, `parsePage`) moved to `lib/params.ts`.
 - Why: nothing is shared before it's needed, and every move shows up as its own commit in history. Route-local components stay easy to find and delete.
 - Figma reference: Wallet card (40:577, 44:285), `Section - Important disclosures` (40:526, 44:342)
 - Applies to main repo: yes
