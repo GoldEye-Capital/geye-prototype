@@ -1,6 +1,6 @@
 import { hrefWith } from '#lib/url.ts';
 
-export { pageHref, parseAsOf, parsePage } from '#lib/params.ts';
+export { parseAsOf, parsePage } from '#lib/params.ts';
 
 // Cap Table URL state (plan questions 10 and 14):
 //   ?view=stakeholder   which tab. Default (share-class) is left out.
