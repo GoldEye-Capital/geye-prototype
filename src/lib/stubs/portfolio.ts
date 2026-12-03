@@ -47,9 +47,6 @@ export type DistributionSummary = {
 	payouts: Payout[];
 };
 
-/** Figma: the Wallet card in the Portfolio sidebar. */
-export type Wallet = { available: Money };
-
 export function getNetWorth(range: PerformanceRange): Promise<NetWorth> {
 	return delay({
 		total: eur(1500),
@@ -114,8 +111,4 @@ export function getDistributionSummary(): Promise<DistributionSummary> {
 			{ period: 'Q4 2026', amount: eur(60), status: 'scheduled', date: '2026-12-31' }
 		]
 	});
-}
-
-export function getWallet(): Promise<Wallet> {
-	return delay({ available: eur(500) });
 }

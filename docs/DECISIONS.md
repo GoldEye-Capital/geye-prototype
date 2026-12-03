@@ -194,6 +194,15 @@ Add new entries at the bottom. One entry per decision.
 - Figma reference: `Section - Holdings table` (40:274), Share Class table (67:341)
 - Applies to main repo: yes. Check again once the Investors, Order History and Transfer History tables exist.
 
+### Shared components move to `lib/components/ui` when a second screen needs them
+
+- Date: 2026-12-02
+- Question: 9
+- Decision: A component starts in its screen's route folder. When a second screen needs it, it moves to `lib/components/ui` in its own `refactor:` commit, before the feature commit that uses it. A stub used by two screens moves to its own file the same way. First moves: `WalletCard` (Portfolio and Invest), with `getWallet()` moving from `stubs/portfolio.ts` to `stubs/wallet.ts`, and `Disclosures` (the same legal block at the foot of Portfolio and Invest).
+- Why: nothing is shared before it's needed, and every move shows up as its own commit in history. Route-local components stay easy to find and delete.
+- Figma reference: Wallet card (40:577, 44:285), `Section - Important disclosures` (40:526, 44:342)
+- Applies to main repo: yes
+
 ---
 
 ## Open questions (need a design answer)
@@ -244,7 +253,7 @@ From `docs/prototype_plan.md` section 7. Tick each one when it has a decision en
 - [x] 6. Rail collapse state
 - [x] 7. Selected nav item
 - [x] 8. Pinned and open groups
-- [ ] 9. Shared vs route-local components
+- [x] 9. Shared vs route-local components
 - [x] 10. Tabs (URL or component state)
 - [x] 11. Shared table
 - [x] 12. Load functions for every page

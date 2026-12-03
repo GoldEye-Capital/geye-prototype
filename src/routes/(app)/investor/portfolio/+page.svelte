@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
 	import Await from '#lib/components/ui/Await.svelte';
+	import Disclosures from '#lib/components/ui/Disclosures.svelte';
+	import WalletCard from '#lib/components/ui/WalletCard.svelte';
 	import BalanceOverview from './BalanceOverview.svelte';
 	import ClubOfferings from './ClubOfferings.svelte';
 	import DistributionsSummary from './DistributionsSummary.svelte';
 	import HelpLinks from './HelpLinks.svelte';
 	import HoldingsTable from './HoldingsTable.svelte';
 	import PerformanceRange from './PerformanceRange.svelte';
-	import WalletCard from './WalletCard.svelte';
 	import type { PageProps } from './$types';
 
 	// Figma: `Portfolio-Portfolio` (40:2). The page owns the section frames and the
@@ -53,12 +53,7 @@
 			</Await>
 		</section>
 
-		<section aria-label="Important disclosures">
-			<p>[Important disclosures: risk, third-party data, informational only, offering notices]</p>
-			<p>
-				<a href={resolve('risk')}>Risk Disclosures</a>
-			</p>
-		</section>
+		<Disclosures />
 	</div>
 
 	<aside aria-label="Portfolio sidebar">

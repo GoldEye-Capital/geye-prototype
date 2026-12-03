@@ -1,9 +1,5 @@
-import {
-	getDistributionSummary,
-	getNetWorth,
-	getWallet,
-	listHoldings
-} from '#lib/stubs/portfolio.ts';
+import { getDistributionSummary, getNetWorth, listHoldings } from '#lib/stubs/portfolio.ts';
+import { getWallet } from '#lib/stubs/wallet.ts';
 import type { PageLoad } from './$types';
 import { parseRange } from './range.ts';
 
