@@ -203,6 +203,15 @@ Add new entries at the bottom. One entry per decision.
 - Figma reference: Wallet card (40:577, 44:285), `Section - Important disclosures` (40:526, 44:342)
 - Applies to main repo: yes
 
+### Invest offering "dropdown" is an expanded row in the URL, not an overlay
+
+- Date: 2026-12-02
+- Question: 15 (first case)
+- Decision: `Overlay-Invest offering dropdown` draws the Offerings table with one row expanded in place: the offering's details, an About text and an inline invest form. It's built as an expanded table row, not a dialog. The expanded offering is `?offering=EXFC-S`, and the row's name is a link with `aria-expanded` that sets or clears it. `+page.ts` loads `getOffering(id)` only when the param is set. The page passes the row's content to `OfferingsTable` as a snippet, so the page still owns the loading state. The form's amount is local `$state`; the estimate is in `invest.ts`.
+- Why: expanding loads data (the details), so by the URL rule it goes in the URL. That also lets other screens link to one offering, for example Portfolio's "Club offerings" callout. One row is open at a time, as drawn.
+- Figma reference: `Overlay-Invest offering dropdown` (174:4), `Offerings` (44:218)
+- Applies to main repo: yes
+
 ---
 
 ## Open questions (need a design answer)
