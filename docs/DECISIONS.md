@@ -212,6 +212,15 @@ Add new entries at the bottom. One entry per decision.
 - Figma reference: `Overlay-Invest offering dropdown` (174:4), `Offerings` (44:218)
 - Applies to main repo: yes
 
+### Seven Documents frames are one route with a param matcher
+
+- Date: 2026-12-02
+- Question: 1 (refines "one route per screen frame")
+- Decision: The seven issuer `Documents-*` frames are one route, `issuer/documents/[kind=documentKind]`. The URLs don't change (`/issuer/documents/statements`). The `documentKind` matcher in `src/params.ts` (SvelteKit 3's single `defineParams` file) accepts only the seven kinds, so anything else is a 404 inside the shell, and `params.kind` arrives typed. What differs per frame (title, tabs, columns) is data in the route's `kinds.ts`. Tabs are `?tab=`, search is `?q=`, and the search form keeps the tab. These seven tables share one `DocumentTable` that takes a column list: an exception to plan question 11, because every cell here is plain text or a date.
+- Why: the frames are the same screen with different data. Seven copies of the page and load would drift apart. The matcher keeps one URL per frame, as the route rule asks.
+- Figma reference: `Documents-Statements` (73:2), `-Agreements` (75:2), `-Financials` (76:2), `-Notices` (77:2), `-Reports & Letters` (78:2), `-Fact sheets` (79:2), `-Tax documents` (80:2)
+- Applies to main repo: yes. Revisit if one kind gets its own layout or row actions.
+
 ---
 
 ## Open questions (need a design answer)
@@ -246,6 +255,7 @@ Add new entries at the bottom. One entry per decision.
 | 26  | Securities toolbar and table controls with no frame: Filter, Sort by (options), Hide columns, Portfolio events ("New"), Manage securities, Export, the row actions menu, and the intro box's Learn More. Should a dismissed intro box stay dismissed across visits?                                                                                                                                                                                                                  | `Securities` (69:263–69:312, 69:437, 69:249)          | 2026-12-02 |        |
 | 27  | Distributions: what do Request Wire Instructions, Open raise, Request distribution and the row actions menu open? None has a frame, and the first three are money flows. What's the icon in each row's first column, and does a row open a detail? The drawn table shows Active rows, so the prototype makes Active the default Capital activity tab even though History comes first.                                                                                                | `Distributions` (71:235, 71:338)                      | 2026-12-02 |        |
 | 28  | Issuer `Settings` looks copied from investor Settings: Club profile is selected, but the panels are the investor's personal profile ("Core details used for your investor profile.", date of birth, tax residency), and the help card says "Get help with your investor portal." What should Club profile show? Is the person's own profile also reachable for issuers?                                                                                                              | `Settings` (85:2)                                     | 2026-12-02 |        |
+| 29  | Issuer Documents (all seven frames): what do Manage documents, Create document and each row's View open? Are the Tax documents year tabs fixed or built from the documents that exist? Are the lists paged? Fact sheets has a single "All" tab: is a tab list needed there?                                                                                                                                                                                                          | `Documents-*` (73:2, 75:2–80:2)                       | 2026-12-02 |        |
 
 ---
 
