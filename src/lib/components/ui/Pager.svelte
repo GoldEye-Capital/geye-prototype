@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { page as appPage } from '$app/state';
-	import { pageHref } from './params.ts';
+	import { pageHref } from '#lib/params.ts';
 
 	// No pager is drawn in Figma (open question 16). Links, not buttons: the page
-	// number lives in the URL. Moves to lib/components/ui when a second screen
-	// (Investors, Order History, Transfer History) needs it.
+	// number lives in the URL (`?page=`). Used by Cap Table's By stakeholder tab,
+	// Investors, Order History and Transfer History.
 	let { page, pageCount, total }: { page: number; pageCount: number; total: number } = $props();
 </script>
 

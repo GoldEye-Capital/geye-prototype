@@ -1,6 +1,6 @@
 import { hrefWith } from '#lib/url.ts';
 
-export { parseAsOf, parsePage } from '#lib/params.ts';
+export { pageHref, parseAsOf, parsePage } from '#lib/params.ts';
 
 // Cap Table URL state (plan questions 10 and 14):
 //   ?view=stakeholder   which tab. Default (share-class) is left out.
@@ -27,10 +27,6 @@ export function parseView(value: string | null): CapTableView {
 
 export function viewHref(url: Url, view: CapTableView): string {
 	return hrefWith(url, { view: view === DEFAULT_VIEW ? null : view, page: null });
-}
-
-export function pageHref(url: Url, page: number): string {
-	return hrefWith(url, { page: page === 1 ? null : page });
 }
 
 /** The tab to carry over when the "As of" form submits. */

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Page } from '#lib/stubs/paging.ts';
 	import type { Stakeholder } from '#lib/stubs/cap-table.ts';
-	import Pager from './Pager.svelte';
+	import Pager from '#lib/components/ui/Pager.svelte';
 
 	// Not drawn in Figma (open question 17). Built to test URL paging (plan question 14).
 	let { stakeholders }: { stakeholders: Page<Stakeholder> } = $props();
